@@ -343,6 +343,7 @@ const FIXED = [
   ['/about-slow-learner/', 'monthly', '0.9'],
   ['/for-employers/', 'monthly', '0.9'],
   ['/daegu/', 'monthly', '0.8'],
+  ['/faq/', 'monthly', '0.8'],
   ['/column/', 'weekly', '0.8'],
 ];
 
