@@ -353,8 +353,16 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 .topbar{border-bottom:1px solid var(--line);background:var(--surface)}
 .topbar .wrap{display:flex;align-items:center;gap:1.2rem;padding:1rem 2rem}
 .topbar a{color:var(--ink2);font-weight:600;font-size:.95rem}
+
+@media(max-width:640px){
+ .topbar .wrap{gap:.85rem;padding:.8rem 1.1rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .topbar .wrap::-webkit-scrollbar{display:none}
+ .topbar a{white-space:nowrap;font-size:.92rem}
+ .pg{padding:2.2rem 1.15rem 4rem}
+ .facts{grid-template-columns:1fr 1fr}
+}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"경계선지능은 장애인가요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 지적장애 등록 기준(IQ 70 이하)에 해당하지 않아 장애인 복지 서비스 대상이 되지 않습니다. 그러나 일반 교육·취업 과정에서는 어려움을 겪어 제도의 사각지대라고 불립니다."}},{"@type":"Question","name":"경계선지능은 어떻게 확인할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"웩슬러 지능검사(K-WISC, K-WAIS) 등 표준화된 지능검사로 확인합니다. 병원 정신건강의학과, 발달센터, 일부 상담기관에서 받을 수 있습니다."}},{"@type":"Question","name":"경계선지능은 치료하면 나아지나요?","acceptedAnswer":{"@type":"Answer","text":"병이 아니라 개인의 인지 특성이므로 치료해서 없애는 대상이 아닙니다. 다만 적절한 교육과 반복된 성공 경험을 통해 기능은 충분히 향상됩니다."}},{"@type":"Question","name":"경계선지능 자녀가 성인이 되면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"졸업 후에는 학교라는 소속이 사라집니다. 취업, 자립, 사회적 관계 모두 지원이 필요하지만 성인 대상 프로그램은 아직 부족합니다."}},{"@type":"Question","name":"경계선지능 청년도 취업할 수 있을까요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 지시가 구체적이고, 반복되는 업무이며, 물어볼 사람이 정해져 있는 자리에서 청년들은 안정적으로 일합니다."}},{"@type":"Question","name":"부모가 지금 할 수 있는 일은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"평가받지 않는 성공 경험을 늘리는 것입니다. 잘하는 일에서 시작하고, 못한 것보다 어디까지 했는지를 말해 주세요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "경계선지능은 장애인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 지적장애 등록 기준(IQ 70 이하)에 해당하지 않아 장애인 복지 서비스 대상이 되지 않습니다. 그러나 일반 교육·취업 과정에서는 어려움을 겪어 제도의 사각지대라고 불립니다."}}, {"@type": "Question", "name": "경계선지능은 어떻게 확인할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "웩슬러 지능검사(K-WISC, K-WAIS) 등 표준화된 지능검사로 확인합니다. 병원 정신건강의학과, 발달센터, 일부 상담기관에서 받을 수 있습니다."}}, {"@type": "Question", "name": "경계선지능은 치료하면 나아지나요?", "acceptedAnswer": {"@type": "Answer", "text": "병이 아니라 개인의 인지 특성이므로 치료해서 없애는 대상이 아닙니다. 다만 적절한 교육과 반복된 성공 경험을 통해 기능은 충분히 향상됩니다."}}, {"@type": "Question", "name": "경계선지능 자녀가 성인이 되면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "졸업 후에는 학교라는 소속이 사라집니다. 취업, 자립, 사회적 관계 모두 지원이 필요하지만 성인 대상 프로그램은 아직 부족합니다."}}, {"@type": "Question", "name": "경계선지능 청년도 취업할 수 있을까요?", "acceptedAnswer": {"@type": "Answer", "text": "가능합니다. 지시가 구체적이고, 반복되는 업무이며, 물어볼 사람이 정해져 있는 자리에서 청년들은 안정적으로 일합니다."}}, {"@type": "Question", "name": "부모가 지금 할 수 있는 일은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "평가받지 않는 성공 경험을 늘리는 것입니다. 잘하는 일에서 시작하고, 못한 것보다 어디까지 했는지를 말해 주세요."}}], "dateModified": "2026-12-07"}</script>
 </head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -408,5 +416,6 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 <a href="/daegu/">대구 경계선지능·느린학습자 지원 안내</a>
 <a href="/">교육협동조합 세움 홈</a>
 </div>
+<p style="font-size:.86rem;color:var(--ink3);margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--line)">2026년 12월 7일 기준으로 정리했습니다. · 최종 수정 2026.12.07 · 문의 053-795-2013</p>
 </main>
 </body></html>
