@@ -141,7 +141,7 @@ function pageHtml({ css, slug, meta, bodyHtml, others }) {
 
   const ld = {
     '@context': 'https://schema.org', '@type': 'Article',
-    headline: title, description: desc, datePublished: date,
+    headline: title, description: desc, datePublished: date, dateModified: date,
     author: { '@type': 'Person', name: author },
     publisher: {
       '@type': 'Organization', name: '교육협동조합 세움', url: SITE,
@@ -315,6 +315,7 @@ const COLUMN_CSS = `
 .topbar{border-bottom:1px solid var(--line);background:var(--surface)}
 .topbar .wrap{display:flex;align-items:center;gap:1.2rem;padding:1rem 2rem}
 .topbar a{color:var(--ink2);font-weight:600;font-size:.95rem}
+@media(max-width:640px){.topbar .wrap{gap:.85rem;padding:.8rem 1.1rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.topbar a{white-space:nowrap;font-size:.92rem}.pg{padding:2.2rem 1.15rem 4rem}}
 .note{font-size:.9rem;color:var(--ink3);border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
 `;
 
@@ -325,6 +326,7 @@ const LIST_CSS = `
 .topbar{border-bottom:1px solid var(--line);background:var(--surface)}
 .topbar .wrap{display:flex;align-items:center;gap:1.2rem;padding:1rem 2rem}
 .topbar a{color:var(--ink2);font-weight:600;font-size:.95rem}
+@media(max-width:640px){.topbar .wrap{gap:.85rem;padding:.8rem 1.1rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.topbar a{white-space:nowrap;font-size:.92rem}.pg{padding:2.2rem 1.15rem 4rem}}
 .card{display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.6rem 1.8rem;margin:1rem 0;text-decoration:none;color:inherit;transition:box-shadow .2s}
 .card:hover{box-shadow:var(--sh);text-decoration:none}
 .card .k{color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.06em}
@@ -345,6 +347,14 @@ const FIXED = [
   ['/daegu/', 'monthly', '0.8'],
   ['/faq/', 'monthly', '0.8'],
   ['/column/', 'weekly', '0.8'],
+  /* 2026-12-07 사업별 안내 페이지 신설 */
+  ['/jigi/', 'monthly', '0.9'],
+  ['/redog/', 'monthly', '0.8'],
+  ['/pettalk119/', 'monthly', '0.8'],
+  ['/for-schools/', 'monthly', '0.9'],
+  /* 2026-12-07 소식 모아보기(정적) · 수상 소식 */
+  ['/news/', 'weekly', '0.7'],
+  ['/news/2026-daegu-award/', 'yearly', '0.6'],
 ];
 
 async function writeSitemap(cols) {
@@ -441,6 +451,106 @@ async function writeHomeColumns(cols) {
   log('홈 화면 칼럼 갱신:', cols.slice(0, HOME_COUNT).map(c => c.slug).join(', '));
 }
 
+/* ── 소식 모아보기 /news/ (2026-12-07 신설) ─────────────────────
+   홈 화면의 소식 목록은 data/news.json 을 자바스크립트로 그립니다.
+   그래서 자바스크립트를 실행하지 않는 검색 로봇·AI 수집기에게는
+   소식 내용이 보이지 않았습니다. 이 페이지는 소식 전체를 정적 HTML로
+   한 곳에 모아 그 자리를 채웁니다. (홈 화면 구성은 그대로 둡니다)
+   실패해도 배포는 계속되도록 호출 쪽에서 감쌉니다. */
+const NEWS_CSS = `
+.pg{max-width:860px;margin:0 auto;padding:3.5rem 2rem 5rem}
+.crumb{font-size:.88rem;color:var(--ink3);margin-bottom:1rem}
+.lead{font-size:1.1rem;color:var(--ink);margin:.8rem 0 2.2rem;line-height:1.8}
+.ni{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.6rem 1.8rem;margin:1.1rem 0}
+.ni-h{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem;font-size:.88rem;color:var(--ink3)}
+.ni-h .tag{background:var(--teal-l);color:var(--teal-d);font-weight:700;padding:.15rem .6rem;border-radius:999px}
+.ni h2{font-size:1.2rem;margin:.2rem 0 .7rem;line-height:1.45}
+.ni-b p{margin:0 0 .7rem;color:var(--ink2);line-height:1.85;font-size:1rem}
+.ni-b p:last-child{margin-bottom:0}
+.ni-b a{font-weight:600}
+.more{display:inline-block;margin-top:.4rem;font-weight:700}
+.mod{font-size:.86rem;color:var(--ink3);margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+.topbar{border-bottom:1px solid var(--line);background:var(--surface)}
+.topbar .wrap{display:flex;align-items:center;gap:1.2rem;padding:1rem 2rem;flex-wrap:wrap}
+.topbar a{color:var(--ink2);font-weight:600;font-size:.95rem}
+@media(max-width:640px){.topbar .wrap{gap:.85rem;padding:.8rem 1.1rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.topbar a{white-space:nowrap;font-size:.92rem}.pg{padding:2.2rem 1.15rem 4rem}}
+`;
+
+function newsDates(items) {
+  return items.map(i => String(i.date || '').replace(/\./g, '-')).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+}
+
+async function writeNews(css) {
+  const file = path.join(ROOT, 'data', 'news.json');
+  const items = (JSON.parse(await fs.readFile(file, 'utf8')).items || [])
+    .filter(i => i && i.visible !== false);
+  items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const ds = newsDates(items);
+
+  const blocks = items.map(i => {
+    const iso = String(i.date || '').replace(/\./g, '-');
+    const link = i.link ? `<a class="more" href="${esc(i.link)}">이어서 보기 ›</a>` : '';
+    return `<article class="ni">
+<div class="ni-h"><span class="tag">${esc(i.tag || '소식')}</span><time datetime="${iso}">${esc(i.date || '')}</time></div>
+<h2>${esc(i.title || '')}</h2>
+<div class="ni-b">${i.body || ''}</div>
+${link}
+</article>`;
+  }).join('\n');
+
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'Blog',
+    name: '교육협동조합 세움 소식', url: `${SITE}/news/`,
+    description: '교육협동조합 세움의 공지·활동 소식·언론보도를 모아 둔 기록입니다.',
+    publisher: { '@type': 'Organization', name: '교육협동조합 세움', url: SITE },
+    inLanguage: 'ko',
+  };
+
+  const html = `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소식 전체 보기 | 교육협동조합 세움</title>
+<meta name="description" content="교육협동조합 세움의 공지, 활동 소식, 언론보도를 한 곳에 모았습니다. 2026 대구광역시장 표창 수상, 체험부스 운영, 사업 소식까지.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="${SITE}/news/">
+<meta property="og:title" content="소식 전체 보기 | 교육협동조합 세움">
+<meta property="og:description" content="교육협동조합 세움의 공지·활동 소식·언론보도 모음">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${SITE}/news/">
+<meta property="og:site_name" content="교육협동조합 세움">
+<meta property="og:image" content="${SITE}/files/og-seum.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/files/og-seum.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+${css}
+${NEWS_CSS}
+</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a href="/" style="color:var(--teal-d);font-weight:800">교육협동조합 세움</a>
+<a href="/column/">칼럼</a><a href="/jigi/">지기</a><a href="/redog/">RE:Dog</a><a href="/pettalk119/">펫톡119</a><a href="/for-schools/">기관 출강</a><a href="/#contact">문의</a>
+</div></header>
+<main class="pg">
+<div class="crumb"><a href="/">홈</a> › 소식</div>
+<span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">소식</span>
+<h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:.6rem 0 .4rem">세움 소식 전체 보기</h1>
+<p class="lead">공지와 활동 소식, 언론보도를 한 곳에 모았습니다. 모두 ${items.length}건입니다.</p>
+${blocks}
+<p class="mod">최근 소식 ${ds.length ? ds[ds.length - 1] + ' ~ ' + ds[0] : ''} · 2026년 12월 7일 기준 · 문의 053-795-2013</p>
+</main>
+</body></html>
+`;
+  await fs.mkdir(path.join(ROOT, 'news'), { recursive: true });
+  await fs.writeFile(path.join(ROOT, 'news', 'index.html'), html);
+  log('생성: /news/ (소식', items.length, '건)');
+}
+
 /* ── 실행 ─────────────────────────────────────────── */
 async function main() {
   let files = [];
@@ -479,6 +589,9 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true });
   await fs.writeFile(path.join(OUT, 'index.html'), listHtml({ css, cols }));
   log('생성: /column/ (목록', cols.length, '건)');
+
+  try { await writeNews(css); }
+  catch (e) { log('소식 모아보기 생성은 건너뜀:', e && e.message); }
 
   await writeSitemap(cols);
   await writeRss(cols);
