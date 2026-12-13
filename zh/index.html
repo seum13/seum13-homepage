@@ -494,13 +494,8 @@ header{position:static !important}
       <a href="#news" style="margin-left:auto;font-weight:700">查看全部公告 →</a>
     </div>
     <div class="grid g4" id="recruitCards">
-      <article class="card" style="border:1px solid var(--teal);display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill amber">即将招募</span><small style="font-weight:600;color:var(--ink2)">2026年下半年 · 日程另行通知</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">边缘智力（慢学习者）青年职业与自立支持项目 下半年课程</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">15–34周岁青年 · 12周课程<br>参加费另行通知（根据是否与支持项目衔接而有所不同）</small>
-      </article>
       <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">团体申请</span><small style="font-weight:600;color:var(--ink2)">9–12月 日程可协商</small></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">团体申请</span><small style="font-weight:600;color:var(--ink2)">全年 日程可协商</small></div>
         <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">PetTalk119 携伴侣动物同行的灾难安全教育</a>
         <small style="margin-top:auto;color:var(--ink2);line-height:1.7">学校·福利馆·机构可团体申请 · 可上门授课</small>
       </article>
@@ -989,7 +984,7 @@ header{position:static !important}
       <p class="lead" style="margin-top:1rem">为您介绍教育招募公告、现场动态以及正在进行的项目。有疑问也欢迎随时打电话咨询。</p>
       <p style="margin-top:.8rem"><a href="/news/" style="font-weight:700">查看全部动态（含往期） ›</a></p>
     </div>
-    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem" id="recruitSide">
+    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem;display:none" id="recruitSide">
       <h2 style="font-size:1.15rem;color:var(--teal-d);margin-bottom:.6rem">正在招募</h2>
       <p style="line-height:1.75;margin-bottom:1rem"><strong>ON AIR：寻找规则！招募参与青年</strong><br>边缘智力青年10名 · 8月22日（周六）前报名 · 每周六 庆北大学美术馆。</p>
       <a class="btn pr" id="recruitSideBtn" href="#news">查看项目介绍</a>
@@ -1495,6 +1490,8 @@ header{position:static !important}
   function drawRecruitCards(cards, featured){
     var box = document.getElementById('recruitCards');
     if (!box) return;
+    /* [2026-12-14] 번역 페이지는 recruit.json(한국어)로 덮어쓰지 않고 번역된 카드를 그대로 둔다 */
+    if (!/^ko/.test(document.documentElement.lang)) return;
     var head = recruitAsCard(featured);
     /* [2026-09-08] 결과 카드가 가리키는 글은 홈 배너가 중복해서 보여주지 않도록 알려둔다 */
     NOTICE_SKIP = (head && isClosed(head.deadline) && head.result_badge && head.result_news)
@@ -1553,6 +1550,7 @@ header{position:static !important}
   function drawRecruitSide(f){
     var box = document.getElementById('recruitSide');
     if (!box) return;
+    if (!/^ko/.test(document.documentElement.lang)) { box.style.display = 'none'; return; }
     /* [2026-07-29] 마감일이 지나면 '지금 모집 중' 상자는 자동으로 사라진다.
        (예전에는 마감 뒤에도 계속 남아 있었다) */
     if (!f || f.show === false || !f.short_title || isClosed(f.deadline)){
