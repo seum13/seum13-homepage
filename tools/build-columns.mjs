@@ -355,6 +355,10 @@ const FIXED = [
   /* 2026-12-07 소식 모아보기(정적) · 수상 소식 */
   ['/news/', 'weekly', '0.7'],
   ['/news/2026-daegu-award/', 'yearly', '0.6'],
+  /* 2026-12-13 다국어 홈(영어·중국어·일본어) */
+  ['/en/', 'monthly', '0.7'],
+  ['/zh/', 'monthly', '0.6'],
+  ['/ja/', 'monthly', '0.6'],
 ];
 
 async function writeSitemap(cols) {
