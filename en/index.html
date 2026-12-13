@@ -494,13 +494,8 @@ header{position:static !important}
       <a href="#news" style="margin-left:auto;font-weight:700">See all notices →</a>
     </div>
     <div class="grid g4" id="recruitCards">
-      <article class="card" style="border:1px solid var(--teal);display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill amber">Coming soon</span><small style="font-weight:600;color:var(--ink2)">Second half of 2026 · Schedule to be announced</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">Career &amp; Independence Support Program for young adults with borderline intellectual functioning (slow learners), second-half course</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">Young people aged 15–34 · 12-week course<br>Participation fee announced separately (varies depending on whether it is linked to a support program)</small>
-      </article>
       <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">Group applications</span><small style="font-weight:600;color:var(--ink2)">Dates arranged for Sep–Dec</small></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">Group applications</span><small style="font-weight:600;color:var(--ink2)">Dates arranged year-round</small></div>
         <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">PetTalk119 disaster safety education with companion animals</a>
         <small style="margin-top:auto;color:var(--ink2);line-height:1.7">Group applications from schools, welfare centers and organizations · On-site sessions available</small>
       </article>
@@ -989,7 +984,7 @@ header{position:static !important}
       <p class="lead" style="margin-top:1rem">We share recruitment notices, news from the field, and projects currently under way. Feel free to call us with any questions.</p>
       <p style="margin-top:.8rem"><a href="/news/" style="font-weight:700">See all news (including past news) ›</a></p>
     </div>
-    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem" id="recruitSide">
+    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem;display:none" id="recruitSide">
       <h2 style="font-size:1.15rem;color:var(--teal-d);margin-bottom:.6rem">Now recruiting</h2>
       <p style="line-height:1.75;margin-bottom:1rem"><strong>ON AIR: Find the Rules! Recruiting young participants</strong><br>10 young adults with borderline intellectual functioning · Applications until Saturday, August 22 · Every Saturday at the Kyungpook National University Art Museum.</p>
       <a class="btn pr" id="recruitSideBtn" href="#news">See program details</a>
@@ -1495,6 +1490,8 @@ header{position:static !important}
   function drawRecruitCards(cards, featured){
     var box = document.getElementById('recruitCards');
     if (!box) return;
+    /* [2026-12-14] 번역 페이지는 recruit.json(한국어)로 덮어쓰지 않고 번역된 카드를 그대로 둔다 */
+    if (!/^ko/.test(document.documentElement.lang)) return;
     var head = recruitAsCard(featured);
     /* [2026-09-08] 결과 카드가 가리키는 글은 홈 배너가 중복해서 보여주지 않도록 알려둔다 */
     NOTICE_SKIP = (head && isClosed(head.deadline) && head.result_badge && head.result_news)
@@ -1553,6 +1550,7 @@ header{position:static !important}
   function drawRecruitSide(f){
     var box = document.getElementById('recruitSide');
     if (!box) return;
+    if (!/^ko/.test(document.documentElement.lang)) { box.style.display = 'none'; return; }
     /* [2026-07-29] 마감일이 지나면 '지금 모집 중' 상자는 자동으로 사라진다.
        (예전에는 마감 뒤에도 계속 남아 있었다) */
     if (!f || f.show === false || !f.short_title || isClosed(f.deadline)){
