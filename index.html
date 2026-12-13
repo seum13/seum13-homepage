@@ -90,6 +90,8 @@ body.hc .nav{background:rgba(255,255,255,.97)}
 .g2{grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr))}
+/* [2026-12-14] 한국어 낱말이 줄 끝에서 쪼개지지 않게(예: 프로/그램) */
+html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
 .pill{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.28rem .8rem;font-size:.9rem;font-weight:700}
 .pill.teal{background:var(--teal-l);color:var(--teal-d)}
 .pill.amber{background:var(--amber);color:#3B2A05}
@@ -509,13 +511,8 @@ header{position:static !important}
       <a href="#news" style="margin-left:auto;font-weight:700">공지 전체보기 →</a>
     </div>
     <div class="grid g4" id="recruitCards">
-      <article class="card" style="border:1px solid var(--teal);display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill amber">모집 예정</span><small style="font-weight:600;color:var(--ink2)">2026년 하반기 · 일정 추후 안내</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">경계선지능(느린학습자)청년 진로자립지원사업 하반기 과정</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">만 15–34세 청년 · 12주 과정<br>참가비 별도안내(지원사업 연계 여부에 따라 다르게 적용)</small>
-      </article>
       <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">단체 신청</span><small style="font-weight:600;color:var(--ink2)">9–12월 일정 협의</small></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">단체 신청</span><small style="font-weight:600;color:var(--ink2)">연중 일정 협의</small></div>
         <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">펫톡119 반려동물 동반 재난안전 교육</a>
         <small style="margin-top:auto;color:var(--ink2);line-height:1.7">학교·복지관·기관 단체 신청 · 출강 가능</small>
       </article>
@@ -1021,7 +1018,7 @@ header{position:static !important}
       <p class="lead" style="margin-top:1rem">교육 모집 공지, 현장 소식, 지금 진행 중인 프로젝트를 알려드립니다. 궁금한 점은 전화로도 편히 물어보세요.</p>
       <p style="margin-top:.8rem"><a href="/news/" style="font-weight:700">소식 전체 보기 (지난 소식 포함) ›</a></p>
     </div>
-    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem" id="recruitSide">
+    <div style="background:var(--amber-l);border-radius:16px;padding:1.75rem;display:none" id="recruitSide">
       <h2 style="font-size:1.15rem;color:var(--teal-d);margin-bottom:.6rem">지금 모집 중</h2>
       <p style="line-height:1.75;margin-bottom:1rem"><strong>ON AIR: 규칙을 찾아라! 참여 청년 모집</strong><br>경계선지능 청년 10명 · 8월 22일(토)까지 접수 · 매주 토요일 경북대학교미술관.</p>
       <a class="btn pr" id="recruitSideBtn" href="#news">프로그램 안내 보기</a>
