@@ -417,7 +417,7 @@ ${items}
    index.html 의 <!-- HOME-COLUMNS:START --> ~ <!-- HOME-COLUMNS:END -->
    사이를 최신 칼럼 HOME_COUNT 편으로 다시 채운다.
    표시가 없으면 아무것도 바꾸지 않는다(안전장치). */
-const HOME_COUNT = 3;
+const HOME_COUNT = 4;   /* [2026-12-18] 리뉴얼 홈: 2×2 썸네일 4장 */
 const HOME_START = '<!-- HOME-COLUMNS:START -->';
 const HOME_END = '<!-- HOME-COLUMNS:END -->';
 
@@ -436,13 +436,15 @@ function shortDesc(c, n = 100) {
 /* 글쓴이: "호이 (교육협동조합 세움)" → "호이" */
 const shortAuthor = (a) => String(a || '교육협동조합 세움').replace(/\s*\([^)]*\)\s*$/, '').trim() || '교육협동조합 세움';
 
+/* [2026-12-18] 리뉴얼 홈: 16:9 글자형 썸네일(짙은 초록 / 흰 바탕 번갈아, 로고 4색 점).
+   사진은 개인정보 원칙에 따라 당분간 쓰지 않는다. 스타일은 /assets/seum.css 의 .s-thumb */
 function homeCards(cols) {
-  return cols.slice(0, HOME_COUNT).map(c => `          <a href="/column/${c.slug}/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">${esc(c.meta.kicker || '칼럼')}</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">${esc(c.meta.title || c.slug)}</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">${esc(shortDesc(c)).replace(/&quot;/g, '"')}</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">${(c.meta.date || '').slice(0, 10).replace(/-/g, '.')} · ${esc(shortAuthor(c.meta.author))}</div>
-          </a>`).join('\n');
+  const tones = ['dark', 'light', 'light', 'dark'];
+  return cols.slice(0, HOME_COUNT).map((c, i) => {
+    const who = shortAuthor(c.meta.author);
+    const meta = [c.meta.kicker || '칼럼', who === '교육협동조합 세움' ? '' : who].filter(Boolean).join(' · ');
+    return `          <a class="s-thumb ${tones[i % 4]}" href="/column/${c.slug}/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">${esc(c.meta.title || c.slug)}</b><span class="s-t-meta">${esc(meta)}</span></a>`;
+  }).join('\n');
 }
 
 async function writeHomeColumns(cols) {
