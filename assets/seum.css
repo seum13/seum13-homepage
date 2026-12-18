@@ -1,0 +1,235 @@
+/* ══════════════════════════════════════════════════════════════
+   /assets/seum.css — 세움 2027 공통 디자인 코드 (2026-12-18 리뉴얼)
+   기준 문서: 세움_홈페이지_리뉴얼_가이드_검토반영_2026-12-18.md
+
+   · 이 파일은 각 페이지의 기존 <style> '뒤에' 연결한다.
+     (tools/build-columns.mjs 가 index.html 의 첫 <style> 을 칼럼 페이지
+      디자인으로 가져가므로, 기존 <style> 은 지우지 않고 여기서 덮어쓴다)
+   · 글자 크기는 전부 rem — html{font-size:calc(17px * var(--t))} 에 연결돼
+     가−/가+ 버튼이 그대로 동작한다. (17px = 1rem)
+   · 고대비는 body.hc (스크립트가 붙이는 실제 이름)
+   · 옛 변수 이름(--teal-d, --ink2 …)은 인라인 style 이 4,700번 넘게 쓰므로
+     지우지 말고 새 색의 별칭으로 둔다.
+   ══════════════════════════════════════════════════════════════ */
+
+:root{
+  --t:1;
+  /* 새 색 */
+  --ink:#37352F; --muted:#6F6E69; --muted-strong:#5F5E5A;
+  --accent:#0F7B6C; --green:#1D3F33; --green-deep:#17362B; --yellow:#E9A93C;
+  --dot1:#E9A93C; --dot2:#E27A4E; --dot3:#5E9F4E; --dot4:#B7CF4A;
+  --paper:#F7F6F3; --line:rgba(55,53,47,.12); --line-strong:rgba(55,53,47,.6);
+  --tag:rgba(135,131,120,.15);
+  --col:720px;
+  /* 옛 변수 별칭 — 기존 인라인 style 호환 */
+  --bg:#fff; --surface:#fff;
+  --teal:#0F7B6C; --teal-d:#1D3F33; --teal-l:#EEF4F1;
+  --ink2:#37352F; --ink3:#6F6E69;
+  --amber:#E9A93C; --amber-l:#FBF1DE; --amber-t:#6B4A0F;
+  --sh:none; --sh-sm:none;
+}
+html{font-size:calc(17px * var(--t))}
+
+/* 고대비 */
+body.hc{--ink:#000;--muted:#000;--muted-strong:#000;--accent:#005A4E;--green:#000;--green-deep:#000;
+  --line:#000;--line-strong:#000;--bg:#fff;--surface:#fff;--paper:#fff;--tag:#E5E5E5;
+  --teal-d:#000;--teal:#005A4E;--teal-l:#E5E5E5;--ink2:#000;--ink3:#000;--amber-l:#F3E3C0}
+body.hc .s-thumb.dark,body.hc .s-banner{background:#000!important;color:#fff!important}
+body.hc .s-thumb.dark .s-t-title,body.hc .s-thumb.dark .s-t-meta{color:#fff!important}
+body.hc .s-news{background:#fff!important;color:#000!important;border:2px solid #000}
+body.hc .s-card,body.hc .card,body.hc .s-thumb.light{border:2px solid #000}
+
+/* ── 바탕 ─────────────────────────────────────────── */
+body{background:#fff;color:var(--ink);line-height:1.75;letter-spacing:-.005em;word-break:keep-all}
+h1,h2,h3,h4{letter-spacing:-.01em}
+a{color:var(--green)}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:#E6EFE9}
+.s-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── 헤더 (흰 바탕 + 아래 얇은 선 하나) ─────────────── */
+header.s-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid rgba(55,53,47,.09)}
+.s-hwrap{max-width:1240px;margin:0 auto;padding:0 24px;min-height:4.2rem;display:flex;align-items:center;gap:1.4rem}
+.s-hwrap .brand img{height:2.6rem!important;width:auto;display:block;mix-blend-mode:multiply}
+.s-menupanel{flex:1;display:flex;align-items:center;gap:1.2rem}
+header.s-header .menu{margin:0 auto;display:flex;gap:.4rem 1.6rem;flex-wrap:wrap;justify-content:center}
+header.s-header .menu a{padding:.55rem .35rem;border-radius:0;font-size:.88rem;font-weight:600;color:var(--ink);background:none;border-bottom:2px solid transparent}
+header.s-header .menu a:hover{background:none;color:var(--accent);text-decoration:none}
+header.s-header .menu a.on{background:none;color:var(--green);border-bottom-color:var(--green)}
+.s-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.s-tools .langs{display:flex;gap:.25rem}
+.s-tools .langs a,.s-tools .ctrl button{display:inline-flex;align-items:center;justify-content:center;min-height:2.6rem;min-width:2.6rem;padding:0 .5rem;
+  border:1px solid rgba(55,53,47,.16);border-radius:4px;background:#fff;color:var(--ink);font-size:.76rem;font-weight:600;text-decoration:none;line-height:1}
+.s-tools .langs a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+.s-tools .ctrl{display:flex;gap:.25rem}
+.s-tools .ctrl button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.s-tools .langs a:hover,.s-tools .ctrl button:hover{border-color:var(--line-strong);text-decoration:none}
+.s-menubtn{display:none;margin-left:auto;min-width:2.8rem;min-height:2.8rem;border:1px solid rgba(55,53,47,.16);border-radius:4px;background:#fff;color:var(--ink);font-size:1.2rem;line-height:1}
+html{scroll-padding-top:5.5rem}
+
+/* ── 공통 부품 (홈 이외 화면에도 적용) ─────────────── */
+.wrap{max-width:calc(960px + 4rem)}
+.sec{padding:2.8rem 0}
+.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
+.h-page{font-size:2.35rem;line-height:1.2;color:var(--ink)}
+.h-sec{font-size:1.18rem;font-weight:600;color:var(--ink)}
+.lead{font-size:.94rem;line-height:1.75;color:var(--ink)}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.tbl{border-radius:4px;box-shadow:none}
+th{background:var(--paper);color:var(--ink)}
+.pill{border-radius:3px;padding:.12rem .45rem;font-size:.82rem;font-weight:600}
+.pill.teal{background:var(--tag);color:var(--muted-strong)}
+.pill.amber{background:#FBEFD3;color:#5A3D07}
+.pill.amber-l{background:#FBEFD3;color:#5A3D07}
+.btn{min-height:3.06rem;padding:0 1.4rem;border-radius:6px;font-size:.88rem;font-weight:600;box-shadow:none}
+.btn.pr,.btn.sec-b,.btn.amber-b{background:#fff;color:var(--green);border:1px solid var(--line-strong);text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.btn.pr:hover,.btn.sec-b:hover,.btn.amber-b:hover{background:var(--paper);color:var(--green)}
+.band{background:var(--paper);color:var(--ink);border-radius:4px;border:1px solid var(--line)}
+.band .h-sec,.band h2{color:var(--ink)!important}
+.band small,.band h3{color:var(--muted)!important}
+.bignum{color:var(--green)}
+.bandstat{background:#fff;border:1px solid var(--line);border-radius:4px}
+.bandstat dt{color:var(--ink)}
+.chip{border-color:var(--line-strong);color:var(--ink)}
+.tl li{border-radius:4px}
+.tl li.hl-item{border:1px solid var(--green)}
+.tabs button{border-radius:4px;font-weight:600}
+.tabs button.on{background:var(--green);border-color:var(--green)}
+.newsli{border-radius:4px}
+.newsli:hover{border-color:var(--line-strong);box-shadow:none}
+.bars .bar{background:#DCE8E2;border-radius:3px 3px 0 0}
+.mitem{border-radius:4px}
+input[type=text],input[type=tel],input[type=email],textarea,.radio{border:1px solid var(--line-strong);border-radius:4px}
+.notice-bar{background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.hl{background:none;animation:none;color:var(--accent)}
+main article:hover,main .lift:hover{transform:none}
+
+/* 인라인 style 로 박힌 옛 모양 정리 (내용·구조는 그대로, 모양만) */
+main [style*="border-radius:14px"],main [style*="border-radius:16px"],main [style*="border-radius:18px"],
+main [style*="border-radius:1rem"],main [style*="border-radius:.75rem"],main [style*="border-radius:10px"]{border-radius:4px!important}
+main a[style*="border-radius:999px"]{border-radius:4px!important;border-color:var(--line-strong)!important}
+main [style*="background:var(--amber-l)"],main [style*="background:#FEE500"]{background:var(--paper)!important;border:1px solid var(--line)!important}
+main [style*="background:rgba(255,255,255,.6)"]{background:#fff!important;border:1px solid var(--line)}
+main [style*="box-shadow:var(--sh)"]{box-shadow:none!important}
+
+/* ══════════════════════════════════════════════════════════════
+   홈 화면 (v-home) — 시안 '4차 · 홈 전체'
+   ══════════════════════════════════════════════════════════════ */
+.s-col{max-width:var(--col);margin:0 auto;padding:0 24px}
+.s-section{padding:0 0 5.65rem}
+.s-h1{margin:0;font-size:2.35rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.s-h2{margin:0;font-size:1.18rem;font-weight:600;color:var(--ink)}
+.s-lead{margin:.35rem 0 0;font-size:.94rem;color:var(--muted)}
+.s-em{color:var(--accent);font-weight:600}
+.s-btn{display:flex;align-items:center;justify-content:center;width:348px;max-width:100%;min-height:52px;
+  border:1px solid var(--line-strong);border-radius:6px;font-size:.88rem;font-weight:600;color:var(--green);
+  text-decoration:underline;text-underline-offset:3px;background:#fff}
+.s-btn:hover{background:var(--paper);color:var(--green)}
+.s-tag{align-self:flex-start;display:inline-block;font-size:.82rem;font-weight:600;color:var(--muted-strong);
+  background:var(--tag);border-radius:3px;padding:2px 7px;line-height:1.6}
+
+/* 상단 배너 ① 브랜드 */
+.s-banner{position:relative;height:300px;background:var(--green-deep);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.s-b-sun{position:absolute;left:-140px;bottom:-360px;width:560px;height:560px;border-radius:50%;background:var(--yellow)}
+.s-b-dot{position:absolute;border-radius:50%}
+.s-b-dot1{right:14%;top:56px;width:22px;height:22px;background:var(--dot4)}
+.s-b-dot2{right:calc(14% + 40px);top:92px;width:12px;height:12px;background:var(--dot2)}
+.s-b-word{position:relative;margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:6.12rem;line-height:1;color:#fff;font-weight:400;letter-spacing:0}
+.s-caret{font-style:normal;margin-left:6px;color:var(--yellow);animation:s-blink 1.1s steps(1) infinite}
+@keyframes s-blink{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.s-caret{animation:none}}
+.s-b-sub{position:relative;margin:0;font-size:.88rem;letter-spacing:.2em;color:rgba(255,255,255,.85)}
+
+/* 대표 제목 + 소개 */
+.s-intro{padding:4.25rem 0 5.65rem}
+.s-intro p{margin:1.9rem 0 0;font-size:.94rem;line-height:1.75}
+.s-intro .s-btn{margin-top:2.35rem}
+
+/* 세움이 만드는 변화 — 사업 카드 */
+.s-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:1.4rem}
+.s-card{display:flex;flex-direction:column;gap:14px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);background:#fff}
+.s-card:hover{border-color:var(--line-strong);text-decoration:none}
+.s-card b{font-size:1.18rem;line-height:1.5;font-weight:700;color:var(--green)}
+.s-card svg{stroke:var(--ink)}
+
+/* 현장에서 쓰는 글 — 16:9 썸네일 */
+.s-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.4rem}
+.s-thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;text-decoration:none}
+.s-thumb:hover{text-decoration:none}
+.s-thumb.dark{background:var(--green)}
+.s-thumb.light{background:#fff;border:1px solid rgba(55,53,47,.16)}
+.s-thumb:hover{outline:2px solid var(--accent);outline-offset:2px}
+.s-t-h,.s-t-v{position:absolute;left:7%;top:12%}
+.s-t-h{width:50%;height:2px}
+.s-t-v{width:2px;height:76%}
+.s-thumb.dark .s-t-h,.s-thumb.dark .s-t-v{background:var(--yellow)}
+.s-thumb.light .s-t-h,.s-thumb.light .s-t-v{background:var(--green)}
+.s-t-title{position:absolute;left:12%;top:24%;width:52%;font-size:1.06rem;line-height:1.45;font-weight:700;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.s-t-meta{position:absolute;left:12%;bottom:10%;right:6%;font-size:.71rem;line-height:1.4}
+.s-thumb.dark .s-t-title{color:#fff}
+.s-thumb.dark .s-t-meta{color:#CFDBD4}
+.s-thumb.light .s-t-title{color:var(--green)}
+.s-thumb.light .s-t-meta{color:var(--muted-strong)}
+.s-t-dots{position:absolute;right:9%;top:50%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,2rem);gap:.47rem}
+.s-t-dots i{width:2rem;height:2rem;border-radius:50%}
+.s-t-dots i:nth-child(1){background:var(--dot1)}
+.s-t-dots i:nth-child(2){background:var(--dot2)}
+.s-t-dots i:nth-child(3){background:var(--dot3)}
+.s-t-dots i:nth-child(4){background:var(--dot4)}
+.s-thumb.dark .s-t-dots{opacity:.9}
+.s-more{margin:.82rem 0 0;font-size:.82rem;color:var(--muted)}
+.s-more+.s-btn{margin-top:1.2rem}
+
+/* 지금 모집 중 — 소식 배너 */
+#recruitCards{display:block}
+.s-news{display:block;margin-top:12px;border-radius:8px;padding:34px 40px;text-decoration:none}
+.s-news:first-child{margin-top:1.4rem}
+.s-news:hover{text-decoration:none;filter:brightness(.98)}
+.s-news.green{background:#CFE8C4;color:#1F2A22}
+.s-news.peach{background:#F7D3BF;color:#2E1F17}
+.s-news.gray{background:var(--paper);color:var(--ink)}
+.s-news-k{font-size:.88rem;font-weight:600}
+.s-news-t{display:block;margin-top:8px;font-size:2rem;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.s-news-go{display:block;margin-top:14px;font-size:.94rem;font-weight:600;text-align:right}
+.s-news.is-closed{opacity:.7}
+#homeNoticeWrap{margin:0 0 1.2rem}
+#homeNoticeWrap .notice-bar{font-size:.88rem}
+#homeNoticeWrap .notice-bar .nb-title{flex:1 1 14rem}
+
+/* ── 푸터 (모든 화면 공통) ─────────────────────────── */
+footer.s-footer{background:var(--paper);color:var(--ink);border-top:1px solid rgba(55,53,47,.09);margin-top:0;padding:3.75rem 0 2.8rem}
+.s-fwrap{max-width:var(--col);margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:1.3rem;font-size:.88rem;line-height:1.75}
+footer.s-footer a{color:var(--ink);font-size:inherit;font-weight:600}
+footer.s-footer a:hover{color:var(--accent)}
+footer.s-footer p{margin:0;color:var(--ink);font-size:inherit;line-height:inherit}
+.s-f-cap{font-size:.82rem;letter-spacing:.12em;color:var(--green);font-weight:700}
+.s-f-links{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}
+.s-f-small{font-size:.76rem!important;color:var(--muted-strong)!important}
+body.hc footer.s-footer{background:#fff}
+
+/* ── 휴대폰 ─────────────────────────────────────────── */
+@media (max-width:900px){
+  .s-menubtn{display:inline-flex;align-items:center;justify-content:center}
+  .s-menupanel{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 24px 1.2rem;gap:.8rem}
+  header.s-header.open .s-menupanel{display:flex}
+  header.s-header .menu{margin:0;flex-direction:column;gap:0;align-items:stretch}
+  header.s-header .menu a{padding:.8rem 0;font-size:1rem;border-bottom:1px solid var(--line)}
+  header.s-header .menu a.on{border-bottom-color:var(--green)}
+  .s-hwrap{position:relative}
+}
+@media (max-width:640px){
+  .s-banner{height:200px}
+  .s-b-word{font-size:3.29rem}
+  .s-b-sun{width:360px;height:360px;bottom:-250px;left:-120px}
+  .s-b-dot1{top:22px;right:6%;width:16px;height:16px}.s-b-dot2{top:48px;right:calc(6% + 26px);width:9px;height:9px}
+  .s-h1{font-size:1.76rem}
+  .s-intro{padding:3rem 0 4rem}
+  .s-thumbs{grid-template-columns:1fr}
+  .s-news{padding:26px 24px}
+  .s-news-t{font-size:1.53rem}
+  .h-page{font-size:1.76rem}
+}
