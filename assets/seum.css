@@ -70,7 +70,7 @@ html{scroll-padding-top:5.5rem}
 
 /* ── 공통 부품 (홈 이외 화면에도 적용) ─────────────── */
 .wrap{max-width:calc(960px + 4rem)}
-.sec{padding:2.8rem 0}
+.sec{padding-top:2.8rem;padding-bottom:2.8rem} /* 좌우 여백은 .wrap 것을 그대로 쓴다 (휴대폰에서 글이 화면 끝에 붙던 문제) */
 .eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--muted)}
 .h-page{font-size:2.35rem;line-height:1.2;color:var(--ink)}
 .h-sec{font-size:1.18rem;font-weight:600;color:var(--ink)}
@@ -259,3 +259,91 @@ body.hc footer.s-footer{background:#fff}
 /* [2026-12-18 보완] 「세움이 만드는 변화」 카드 4개: PC 한 줄 4개, 태블릿 2개씩, 휴대폰 1개씩 */
 @media (min-width:1000px){.s-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.s-card{padding:22px 20px 18px}}
 @media (min-width:600px) and (max-width:999px){.s-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ══════════════════════════════════════════════════════════════
+   [2026-12-18] 하위 페이지 (body.s-sub) — 지기·RE:Dog·펫톡119·출강·사업장·
+   일경험·경계선지능·대구·FAQ·수상 소식·칼럼·소식 모아보기
+   글과 구조는 그대로 두고 모양만 홈과 같은 '문서형'으로 맞춘다.
+   ══════════════════════════════════════════════════════════════ */
+body.s-sub{background:#fff}
+.s-sub .pg{max-width:calc(760px + 48px);margin:0 auto;padding:3.6rem 24px 5.5rem}
+.s-sub .crumb{font-size:.8rem;color:var(--muted);margin-bottom:1.4rem}
+.s-sub .crumb a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.s-sub .pg .eyebrow{color:var(--muted)!important;font-weight:600!important;font-size:.82rem!important;letter-spacing:.06em!important}
+.s-sub .pg h1{font-size:2.15rem!important;line-height:1.3;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+.s-sub .pg .lead{font-size:1.05rem;line-height:1.8;color:var(--muted-strong);margin:1rem 0 2.2rem;max-width:none}
+.s-sub .pg h2{font-size:1.28rem;font-weight:700;color:var(--ink);margin:3.2rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.s-sub .pg h3{font-size:1.04rem;font-weight:700;color:var(--ink);margin:1.9rem 0 .5rem}
+.s-sub .pg p{color:var(--ink);font-size:1rem;line-height:1.9;margin:0 0 1.1rem}
+.s-sub .pg ul,.s-sub .pg ol{color:var(--ink);font-size:1rem;line-height:1.9;padding-left:1.25rem;margin:0 0 1.3rem}
+.s-sub .pg li{margin:.35rem 0}
+.s-sub .pg strong{color:var(--ink)}
+.s-sub .pg a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(29,63,51,.35)}
+.s-sub .pg a:hover{color:var(--accent);text-decoration-color:currentColor}
+.s-sub .pg img{border-radius:4px!important;border:1px solid var(--line)}
+.s-sub .pg blockquote{margin:1.6rem 0;padding:1.1rem 1.4rem;background:var(--paper);border:0;border-left:3px solid var(--green);border-radius:0;color:var(--ink);font-weight:500}
+.s-sub .pg blockquote p{color:var(--ink);margin:.25rem 0}
+/* 한눈에 보기 칸 */
+.s-sub .facts{gap:0;border:1px solid var(--line);border-radius:4px;margin:1.8rem 0 2.4rem;overflow:hidden}
+.s-sub .facts div{background:#fff;border:0;border-radius:0;border-right:1px solid var(--line);padding:1rem 1.1rem}
+.s-sub .facts div:last-child{border-right:0}
+.s-sub .facts b{font-size:.76rem;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-bottom:.2rem}
+.s-sub .facts span{font-size:.94rem;color:var(--ink);font-weight:600}
+/* 자주 묻는 질문 */
+.s-sub .faq{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.2rem 0;margin:0}
+.s-sub .faq:last-of-type{border-bottom:1px solid var(--line)}
+.s-sub .faq h3{margin:0 0 .45rem;font-size:1rem}
+.s-sub .faq p{margin:0;font-size:.96rem;color:var(--muted-strong)}
+/* 문의 상자 · 관련 글 · 수정일 */
+.s-sub .cta{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1.6rem 1.8rem;margin:3.2rem 0 0}
+.s-sub .cta h2{border:0!important;padding:0!important;margin:0 0 .6rem!important;font-size:1.12rem!important}
+.s-sub .cta p{margin-bottom:.4rem}
+.s-sub .rel{border-top:1px solid var(--line);margin-top:2.6rem;padding-top:1.5rem}
+.s-sub .rel strong{display:block;margin-bottom:.4rem}
+.s-sub .rel a{display:block;margin:.55rem 0;font-weight:600;text-decoration:none}
+.s-sub .rel a::after{content:" ›";color:var(--muted)}
+.s-sub .rel a:hover{text-decoration:underline}
+.s-sub .mod,.s-sub .note{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1rem}
+/* 칼럼 본문 · 목록 */
+.s-sub .meta{color:var(--muted);font-size:.86rem}
+.s-sub .meta .pill{background:var(--tag);color:var(--muted-strong);border-radius:3px;padding:.1rem .45rem;font-weight:600;font-size:.8rem}
+.s-sub .pg a.card{display:block;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:none;padding:1.5rem 1.7rem;margin:0 0 1rem;text-decoration:none;color:inherit}
+.s-sub .pg a.card:hover{border-color:var(--line-strong);box-shadow:none}
+.s-sub .pg a.card .k{color:var(--muted);font-size:.8rem;font-weight:600;letter-spacing:.04em}
+.s-sub .pg a.card h2{border:0;padding:0;margin:.45rem 0 .55rem;font-size:1.2rem;line-height:1.45;color:var(--ink)}
+.s-sub .pg a.card p{font-size:.95rem;color:var(--muted-strong);line-height:1.75;margin:0 0 .7rem}
+.s-sub .pg a.card .m{font-size:.8rem;color:var(--muted)}
+.s-sub .series{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1.5rem 1.7rem;margin:2.6rem 0}
+.s-sub .series h2{border:0;padding:0;margin:0!important}
+/* 소식 모아보기 */
+.s-sub .ni{background:#fff;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.6rem 0;margin:0}
+.s-sub .ni h2{border:0;padding:0;margin:.3rem 0 .7rem;font-size:1.14rem}
+.s-sub .ni-h{color:var(--muted);font-size:.82rem}
+.s-sub .ni-h .tag{background:var(--tag);color:var(--muted-strong);border-radius:3px;padding:.05rem .45rem;font-weight:600}
+.s-sub .ni-b p{font-size:.96rem}
+@media (max-width:640px){
+  .s-sub .pg{padding:2.4rem 20px 4rem}
+  .s-sub .pg h1{font-size:1.75rem!important}
+  .s-sub .facts{grid-template-columns:1fr 1fr}
+  .s-sub .facts div:nth-child(2n){border-right:0}
+  .s-sub .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .s-sub .cta{padding:1.3rem 1.2rem}
+}
+body.hc.s-sub .facts,body.hc.s-sub .cta,body.hc.s-sub .pg a.card{border:2px solid #000}
+/* 마음놀이터 체험 코너 안내(검은 상자)는 원래 색 유지 */
+.s-sub .pg .mnb a{color:#fff;text-decoration:none}
+.s-sub .pg .mnb a:hover{color:#fff}
+.s-sub .pg .mnb h2{border:0;padding:0}
+
+/* [2026-12-18] 중국어·일본어는 띄어쓰기가 없어 keep-all 이면 줄이 안 바뀌고 화면 밖으로 밀린다 */
+html[lang^="zh"] body,html[lang^="ja"] body{word-break:normal;line-break:strict;overflow-wrap:anywhere}
+
+/* [2026-12-18] 좁은 휴대폰(360px)에서 안내 상자 안 칸이 화면 밖으로 밀리던 문제 */
+@media (max-width:640px){
+  main [style*="padding:2.5rem 2.75rem"]{padding:1.6rem 1.3rem!important}
+  main [style*="repeat(auto-fit,minmax"]{grid-template-columns:minmax(0,1fr)!important}
+}
+
+/* 영어 홈 제목은 단어가 길어 한 단계 작게 */
+html[lang="en"] .s-intro>.s-h1{font-size:1.9rem}
+@media (min-width:1000px){html[lang="en"] .s-intro>.s-h1{font-size:2.15rem}}
