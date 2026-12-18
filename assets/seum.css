@@ -233,3 +233,25 @@ body.hc footer.s-footer{background:#fff}
   .s-news-t{font-size:1.53rem}
   .h-page{font-size:1.76rem}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   [2026-12-18 보완] 넓은 화면에서 양옆이 비어 보이던 문제
+   · 홈 본문 폭 720 → 1080px
+   · 1000px 이상에서는 대표 제목(왼쪽)과 소개글·버튼(오른쪽)을 나란히
+   · 칼럼 썸네일은 2×2 유지(최대 1080px), 모집 띠·푸터도 같은 폭
+   ══════════════════════════════════════════════════════════════ */
+#v-home .s-col{max-width:calc(1080px + 48px)}
+.s-fwrap{max-width:calc(1080px + 48px)}
+@media (min-width:1000px){
+  .s-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:4rem;align-items:start}
+  .s-intro>.s-h1{grid-column:1;grid-row:1 / span 2;font-size:2.6rem}
+  .s-intro>p:first-of-type{grid-column:2;grid-row:1;margin-top:.4rem}
+  .s-intro>.s-btn{grid-column:2;grid-row:2}
+  .s-intro>.s-h2,.s-intro>.s-lead,.s-intro>.s-cards{grid-column:1 / -1}
+  .s-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .s-card{padding:24px 24px 20px;min-height:13rem}
+  .s-t-title{font-size:1.24rem}
+  .s-t-meta{font-size:.8rem}
+  .s-t-dots{grid-template-columns:repeat(2,2.6rem);gap:.6rem}
+  .s-t-dots i{width:2.6rem;height:2.6rem}
+}
