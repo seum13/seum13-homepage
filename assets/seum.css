@@ -255,3 +255,7 @@ body.hc footer.s-footer{background:#fff}
   .s-t-dots{grid-template-columns:repeat(2,2.6rem);gap:.6rem}
   .s-t-dots i{width:2.6rem;height:2.6rem}
 }
+
+/* [2026-12-18 보완] 「세움이 만드는 변화」 카드 4개: PC 한 줄 4개, 태블릿 2개씩, 휴대폰 1개씩 */
+@media (min-width:1000px){.s-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.s-card{padding:22px 20px 18px}}
+@media (min-width:600px) and (max-width:999px){.s-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
