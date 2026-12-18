@@ -380,36 +380,37 @@ header{position:static !important}
 <link rel="alternate" hreflang="zh-Hans" href="https://seum13.com/zh/">
 <link rel="alternate" hreflang="ja" href="https://seum13.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://seum13.com/">
-<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style></head>
+<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style><!-- [2026-12-18] 리뉴얼 공통 디자인. 기존 <style> 뒤에 두어 덮어쓴다 (첫 <style> 은 칼럼 빌드가 가져가므로 지우지 않음) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/seum.css">
+</head>
 <body>
 <a href="#main" class="skip">본문으로 바로가기</a>
 
-<div class="a11y">
-    <div class="wrap">
-      <span class="tag">대구 교육협동조합 · 고용노동부 인증 사회적기업</span><nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">English</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
-      <div class="ctrl">
-        <span class="tag">글자 크기</span>
-        <button type="button" id="tDown" aria-label="글자 작게">가−</button>
-        <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
-        <button type="button" id="hcBtn" aria-pressed="false">고대비 화면</button>
-      </div>
-    </div>
-</div>
-
-<header>
-  <div class="nav">
-    <div class="wrap">
-      <a href="#home" class="brand" aria-label="교육협동조합 세움 홈"><img src="images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:3.3rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+<!-- [2026-12-18] 리뉴얼 헤더: 위쪽 접근성 띠와 메뉴를 한 줄로 합침.
+     tDown / tUp / hcBtn 의 id 와 data-nav 는 스크립트가 쓰므로 바꾸지 말 것. -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="#home" class="brand" aria-label="교육협동조합 세움 홈"><img src="images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="메뉴 열기">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
       <nav class="menu" aria-label="주요 메뉴">
-        <a href="#home" data-nav="home">홈</a>
-        <a href="#about" data-nav="about">세움 소개</a>
-        <a href="#programs" data-nav="programs">주요사업</a>
-        <a href="#impact" data-nav="impact">성과·실적</a>
-        <a href="/column/">칼럼</a>
-            <a href="/for-employers/">사업장</a>
-            <a href="#news" data-nav="news">소식</a>
-        <a href="#contact" data-nav="contact" class="cta">문의하기</a>
+        <a href="#about" data-nav="about"><span lang="en">About</span><span class="s-sr"> 세움 소개</span></a>
+        <a href="#programs" data-nav="programs"><span lang="en">Program</span><span class="s-sr"> 주요사업</span></a>
+        <a href="#impact" data-nav="impact"><span lang="en">Impact</span><span class="s-sr"> 성과·실적</span></a>
+        <a href="/column/"><span lang="en">Story</span><span class="s-sr"> 칼럼</span></a>
+        <a href="#contact" data-nav="contact"><span lang="en">Contact</span><span class="s-sr"> 문의하기</span></a>
       </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="화면 설정">
+          <button type="button" id="tDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">고대비</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -418,183 +419,60 @@ header{position:static !important}
 
 <!-- ============================== 홈 ============================== -->
 <section class="view" id="v-home" aria-label="홈">
-  <div class="wrap">
-    <div class="hero">
-      <svg class="knot" aria-hidden="true" viewBox="0 0 200 200">
-        <g fill="none" stroke-width="14" stroke-linecap="round" transform="translate(100 100) rotate(45)">
-          <rect x="-70" y="-70" width="70" height="70" rx="30" stroke="#F8B527"/><rect x="0" y="-70" width="70" height="70" rx="30" stroke="#A38A76"/>
-          <rect x="-70" y="0" width="70" height="70" rx="30" stroke="#8DC63F"/><rect x="0" y="0" width="70" height="70" rx="30" stroke="#C7B998"/>
-        </g>
-      </svg>
-      <div style="display:flex;flex-direction:column;gap:1.4rem">
-        <span style="font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--teal-d)">경계를 허물어, 함께</span>
-        <h1>청년들의<br><span class="hl">일상을 세워갑니다</span></h1>
-        <p class="lead" style="max-width:40ch">대구에서 교육을 통해 청소년·청년, 특히 <strong style="font-weight:700;background:linear-gradient(transparent 62%,var(--amber-l) 62%)">경계선지능(느린학습자) 청년</strong>의 자립을 함께 준비하는 사회적기업이자 협동조합입니다. 약점을 메우는 대신 <strong style="font-weight:700">강점에서 출발하는 배움</strong>을 설계합니다.</p>
-        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-          <a class="btn pr" href="#contact">사업·교육 문의</a>
-          <a class="btn sec-b" href="#impact">성과·실적 보기</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:.3rem;font-size:1rem;color:var(--ink2)">
-          <span>전화 상담 <a href="tel:053-795-2013" style="font-weight:700;color:var(--teal-d)">053-795-2013</a> <small style="font-size:.9rem">(청년·보호자·선생님)</small></span>
-          <span>교육 문의 <a href="tel:070-4151-0179" style="font-weight:700;color:var(--teal-d)">070-4151-0179</a> <small style="font-size:.9rem">(학교·기관·기업)</small></span>
-          <small style="font-size:.9rem">평일 09:00–18:00</small>
-        </div>
-        <nav aria-label="바로 가기" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem">
-          <span style="font-size:.95rem;font-weight:700;color:var(--ink2)">바로 가기</span>
-          <a href="/work-experience/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">취업·일경험 안내</a>
-          <a href="/about-slow-learner/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">경계선지능이란?</a>
-          <a href="/daegu/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">대구 지역 지원</a>
-          <a href="/for-employers/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">사업장 안내</a>
-        </nav>
-        <span class="pill teal" style="align-self:flex-start;padding:.6rem 1.1rem;font-size:1rem">✓ 고용노동부 인증 사회적기업 <span style="font-weight:600;color:var(--ink2)">(2017년 인증)</span></span>
-      </div>
-      <div class="card statcard" data-reveal style="box-shadow:var(--sh);padding:1.75rem">
-        <h3>세움의 발자취</h3>
-        <div class="stat"><b><span data-count="12">12</span><i>년+</i></b><span>2014년부터 이어온 교육 활동</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="90">90</span><i>건+</i></b><span>누적 사업·협력 실적</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="5">5</span><i>회</i></b><span>사회적가치 우수등급<br><small style="font-weight:500;color:var(--ink2)">2021 – 2025, 매년</small></span></div>
+  <!-- [2026-12-18] 리뉴얼 홈 (시안 '4차 · 홈 전체'). 숫자·바로가기·협력기관은 성과·소개 화면과 푸터로 옮김 -->
+  <div class="s-banner" aria-hidden="true">
+    <span class="s-b-sun"></span><span class="s-b-dot s-b-dot1"></span><span class="s-b-dot s-b-dot2"></span>
+    <p class="s-b-word" lang="en">Together,<span class="s-caret">|</span></p>
+    <p class="s-b-sub">경계를 허물어, 함께</p>
+  </div>
+
+  <div class="s-col">
+    <div class="s-intro">
+      <h1 class="s-h1">청년의 일상을 함께 세우는 - <span style="white-space:nowrap">교육협동조합 세움</span></h1>
+      <p>우리는 맞는 <b class="s-em">조건</b>이 주어지면 누구나 해낼 수 있다고 믿습니다.<br>세움은 경계선지능(느린학습자) 청년이 자기 속도로 배우고 일할 수 있는 환경을 만들고, 약점을 메우는 대신 <b class="s-em">강점</b>에서 출발하는 배움으로 청년의 <b class="s-em">일상</b>이 단단해지도록 돕고 있어요.</p>
+      <a class="s-btn" href="#about">세움(교육협동조합) 자세히보기</a>
+
+      <h2 class="s-h2" style="margin-top:3.75rem">세움이 만드는 변화</h2>
+      <p class="s-lead" style="margin-top:.35rem">✦ 우리는 어떤 일로 청년들의 일상을 세워갈까요?</p>
+      <div class="s-cards">
+        <a class="s-card" href="/jigi/"><span class="s-tag">진로자립</span><b>느린 청년이<br>일터에 서도록<br>곁에서 돕는 일</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">동물교감·재난안전</span><b>개와 함께<br>마음을 열고<br>안전을 배우는 일</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">지역생태계</span><b>배움과 일과 삶이<br>이어지는 동네를<br>만드는 일</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
       </div>
     </div>
-  </div>
 
-  <!-- [2026-09-08] 최근 공지 배너.
-       내용은 data/news.json 에서 자동으로 채워지므로 여기 손댈 일은 없다.
-       보여줄 공지가 없으면 화면에 나오지 않는다. -->
-  <div class="wrap" id="homeNoticeWrap" hidden style="margin-top:1.8rem">
-    <a class="notice-bar" id="homeNotice" href="#news">
-      <span class="pill amber">새 공지</span>
-      <span class="nb-date" id="homeNoticeDate"></span>
-      <span class="nb-title" id="homeNoticeTitle"></span>
-      <span class="nb-go">자세히 보기 →</span>
-    </a>
-  </div>
-
-      <!-- [2026-09-10] 칼럼 — 현장에서 쓰는 글. column/ 의 실제 페이지로 연결된다.
-           [2026-10-10] 이제 자동으로 바뀐다. 칼럼(data/columns)을 올리면 배포할 때
-           tools/build-columns.mjs 가 아래 HOME-COLUMNS 표시 사이를 최신 칼럼 3편으로 다시 채운다.
-           표시 사이를 직접 고쳐도 다음 배포 때 덮어써지니 손대지 않아도 된다. -->
-      <div class="wrap" style="margin-top:1.8rem">
-        <div style="display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem">
-          <h2 style="font-size:1.25rem;margin:0">현장에서 쓰는 글</h2>
-          <a href="/column/" style="font-weight:700;font-size:.95rem">칼럼 전체 보기 →</a>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem">
+    <div class="s-section">
+      <h2 class="s-h2">현장에서 쓰는 글</h2>
+      <p class="s-lead">✦ 썸네일을 누르면 세움 선생님과 청년들의 현장 기록을 볼 수 있어요</p>
+      <!-- 아래 HOME-COLUMNS 표시 사이는 배포 때 tools/build-columns.mjs 가 최신 칼럼 4편으로 다시 채운다. 표시는 지우지 말 것. -->
+      <div class="s-thumbs">
 <!-- HOME-COLUMNS:START -->
-          <a href="/column/sns-content-work-experience/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">현장에서 씁니다 No.03</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">SNS 콘텐츠 제작 일경험, 만든 콘텐츠가 게시되기까지</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">사진을 고르고 글을 정리하고, 카드뉴스와 후기글을 직접 만들었습니다. 세움 SNS 콘텐츠 제작 일경험의 활동 기록입니다.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · 교육협동조합 세움</div>
-          </a>
-          <a href="/column/step-up-money-management/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">현장에서 씁니다 No.04</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">자립생활 스텝Up 돈관리, 생활비를 함께 나눠보는 시간</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">자립생활 스텝Up의 돈관리 시간에는 수입과 지출, 생활비와 저축, 금융사기 예방을 생활 속 선택과 연결해 살펴보았습니다.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · 교육협동조합 세움</div>
-          </a>
-          <a href="/column/after-graduation/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">함께 일하는 방법 · 부모 편</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">배움이 느린 우리 아이, 졸업이 다가올 때 무엇부터 해야 할까</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">"졸업하면 어디로 가야 하나요." 느린학습자(경계선지능) 자녀를 둔 부모님께 상담에서 가장 많이 듣는 질문입니다. 그리고 가장 대답하기 어려운 질문이기도 합니다.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.09.15 · 호이</div>
-          </a>
+          <a class="s-thumb dark" href="/column/sns-content-work-experience/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">SNS 콘텐츠 제작 일경험, 만든 콘텐츠가 게시되기까지</b><span class="s-t-meta">현장에서 씁니다 No.03</span></a>
+          <a class="s-thumb light" href="/column/step-up-money-management/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">자립생활 스텝Up 돈관리, 생활비를 함께 나눠보는 시간</b><span class="s-t-meta">현장에서 씁니다 No.04</span></a>
+          <a class="s-thumb light" href="/column/after-graduation/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">배움이 느린 우리 아이, 졸업이 다가올 때 무엇부터 해야 할까</b><span class="s-t-meta">함께 일하는 방법 · 부모 편 · 호이</span></a>
+          <a class="s-thumb dark" href="/column/pet-care-job-training/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">반려동물 돌봄 직무교육 — 가르치는 시간이 아니라, 해보는 기회였습니다</b><span class="s-t-meta">현장에서 씁니다 No.02 · 탄산음료</span></a>
 <!-- HOME-COLUMNS:END -->
-        </div>
       </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1.1rem">
-      <span style="width:.7rem;height:.7rem;border-radius:999px;background:var(--teal)"></span>
-      <h2 style="font-size:clamp(1.3rem,1.9vw,1.6rem)">지금 모집·홍보 중</h2>
-      <a href="#news" style="margin-left:auto;font-weight:700">공지 전체보기 →</a>
+      <p class="s-more" aria-hidden="true">↓ 더 보기</p>
+      <a class="s-btn" href="/column/">더 많은 글 보러가기</a>
     </div>
-    <div class="grid g4" id="recruitCards">
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">단체 신청</span><small style="font-weight:600;color:var(--ink2)">연중 일정 협의</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">펫톡119 반려동물 동반 재난안전 교육</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">학교·복지관·기관 단체 신청 · 출강 가능</small>
-      </article>
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div><span class="pill teal">상시 모집</span></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">RE:Dog 동물교감 소그룹 프로그램</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">청소년·청년 소그룹 · 회기당 4–6명</small>
-      </article>
-      <div style="background:var(--amber-l);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center">
-        <a class="btn pr" style="justify-content:center" href="#contact">신청·문의하기 →</a>
-        <small style="text-align:center;color:var(--ink2)">053-795-2013</small>
+
+    <div class="s-section">
+      <h2 class="s-h2">지금 모집 중</h2>
+      <p class="s-lead">✦ 가장 최근의 세움 소식을 확인하세요</p>
+      <!-- 최근 공지 한 줄 (data/news.json 의 최신 '공지'가 자동으로 뜬다. 없으면 안 보임) -->
+      <div id="homeNoticeWrap" hidden style="margin-top:1.4rem">
+        <a class="notice-bar" id="homeNotice" href="#news">
+          <span class="pill amber">새 공지</span>
+          <span class="nb-date" id="homeNoticeDate"></span>
+          <span class="nb-title" id="homeNoticeTitle"></span>
+          <span class="nb-go">자세히 보기 →</span>
+        </a>
       </div>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <span class="eyebrow">주요사업</span>
-    <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.5rem">
-      <h2 class="h-sec">교육으로 자립을 준비합니다</h2>
-      <p style="margin-left:auto;color:var(--ink2)">자기이해에서 자립까지, 다섯 영역으로 함께합니다.</p>
-    </div>
-    <div class="grid g3">
-      <article class="card" style="grid-column:span 2;border:1px solid var(--teal);box-shadow:var(--sh);display:flex;flex-direction:column;gap:.9rem;padding:1.75rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="pill amber">핵심 사업</span><span class="pill teal">든든한 우리사이 ‘지기’</span></div>
-        <h3 style="font-size:1.45rem;color:var(--ink)">경계선지능(느린학습자)청년 진로자립지원사업</h3>
-        <p style="font-size:1.12rem;font-weight:700">숫자가 아니라, 어떤 조건에서 잘하는지를 함께 봅니다.</p>
-        <p style="font-size:1.05rem;line-height:1.8">자기이해에서 시작해 진로설계 · 직무교육 · 현장 일경험 · 자립까지 하나의 여정으로 함께합니다. 필요할 때는 현장 코치가 사업장에 함께 갑니다.</p>
-        <a class="btn pr" style="margin-top:auto;align-self:flex-start" href="/jigi/">자세히 보기 →</a>
-      </article>
-      <a class="card" href="/for-schools/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">사회적경제 교육</h3><p style="color:var(--ink2);line-height:1.75">협동·연대·호혜라는 사회적경제의 기본 가치를 배우고 활동으로 경험하는 교육</p></a>
-      <a class="card" href="/redog/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">동물교감 교육 <small style="color:var(--teal);font-weight:700">RE:Dog</small></h3><p style="color:var(--ink2);line-height:1.75">동물매개 활동과 반려동물 이해·돌봄 교육, 돌봄 루틴 직무교육</p></a>
-      <a class="card" href="/pettalk119/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">재난안전 교육 <small style="color:var(--teal);font-weight:700">펫톡119</small></h3><p style="color:var(--ink2);line-height:1.75">생존가방·동반 대피 등 반려동물과 함께하는 재난 대비 교육</p></a>
-      <article class="card"><h3 style="font-size:1.15rem;margin-bottom:.5rem">지역생태계 조성</h3><p style="color:var(--ink2);line-height:1.75">배움과 일과 삶이 선순환하도록 지역 기업·기관과 협력</p></article>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div class="band">
-      <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem">
-        <h2 class="h-sec" style="color:#fff">숫자로 보는 세움</h2>
-        <small style="color:#BFDAD6">2026년 기준 · 잠정 집계</small>
-        <a class="btn amber-b" style="margin-left:auto" href="#impact">성과·실적 자세히 보기</a>
-      </div>
-      <dl class="grid g4" style="margin:0">
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="90">90</span>건<small style="font-size:.55em">+</small></dd><dt>누적 사업·협력</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="20">20</span>곳<small style="font-size:.55em">+</small></dd><dt>업무협약(MOU) 기관</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="7">7</span>회</dd><dt>표창·수상</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="5">5</span>종</dd><dt>자체 민간자격증</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="95">95</span>%<small style="font-size:.55em">+</small></dd><dt>직무교육 이수율</dt></div>
-      </dl>
-      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.25)">
-        <h3 style="font-size:1rem;color:#BFDAD6;margin-bottom:.9rem">주요 인정</h3>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <span class="chip">고용노동부 인증 사회적기업 (2017)</span><span class="chip">대구사회적경제 우수기업 (2023)</span>
-          <span class="chip">국회의원·대구광역시장 표창</span><span class="chip">사회적가치 측정 우수등급 5회 (2021–2025)</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <h2 class="h-sec" style="margin-bottom:1.5rem">함께하는 기관·기업</h2>
-    <div class="grid g3" style="margin-bottom:1.25rem">
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">중앙부처·공공기관</h3><p style="word-break:keep-all">고용노동부 · 노사발전재단 · 대한상공회의소 · 한국가스공사 · 한국승강기안전공단</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">지방자치단체·교육청</h3><p style="word-break:keep-all">대구광역시 · 수성구청 · 대구광역시교육청</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">지역 지원기관</h3><p style="word-break:keep-all">대구광역시사회적경제지원센터 · 대구광역시자원봉사센터</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">대학</h3><p style="word-break:keep-all">경북대학교 · 대구한의대학교 · 한동대학교 · 위덕대학교 · 계명문화대학교</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">기업</h3><p style="word-break:keep-all">삼성SDS · SK실트론 · 하나금융그룹</p></div>
-    </div>
-    <div class="marquee" aria-label="협력 기관"><div class="mtrack" id="logoTrack"></div></div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="background:var(--amber-l);border-radius:18px;padding:2.5rem 2.75rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem;align-items:center">
-      <div>
-        <h2 style="font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:.8rem">교육이나 협력이 필요하신가요?</h2>
-        <p style="font-size:1.08rem;line-height:1.8">전화 또는 메일로 알려주세요. 담당자가 2일 안에 답장드립니다.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.7rem">
-        <a class="lift" href="tel:053-795-2013" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">📞 문의 053-795-2013</a>
-        <a class="lift" href="mailto:seum13@naver.com" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">✉️ seum13@naver.com</a>
-        <small style="color:var(--ink2);padding-left:.3rem">기관·사업 문의 070-4151-0179</small>
+      <!-- 모집 띠는 data/recruit.json 에서 자동으로 그린다(관리 화면 '모집 안내'). 아래는 못 읽었을 때의 안전장치 -->
+      <div id="recruitCards">
+        <a class="s-news green" href="#programs"><span class="s-news-k">단체 신청 · 학교·복지관·기관 단체 신청 · 출강 가능</span><b class="s-news-t">펫톡119 반려동물 동반 재난안전 교육</b><span class="s-news-go">자세히 보기 ⊕</span></a>
+        <a class="s-news peach" href="#programs"><span class="s-news-k">상시 모집 · 청소년·청년 소그룹 · 회기당 4-6명</span><b class="s-news-t">RE:Dog 동물교감 소그룹 프로그램</b><span class="s-news-go">자세히 보기 ⊕</span></a>
       </div>
     </div>
   </div>
@@ -1204,26 +1082,16 @@ header{position:static !important}
 </section>
 </main>
 
-<footer>
-  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:2rem">
-    <div>
-      <strong style="font-size:1.15rem">교육협동조합 세움 <small style="font-weight:500;color:#BFDAD6">SEUM Education Cooperative</small></strong>
-      <p style="margin-top:.6rem">대구광역시 수성구 유니버시아드로 66-32<br>상담·교육 참여 053-795-2013 · 기관·사업 070-4151-0179<br>seum13@naver.com<br>대표 박호일 · 사업자등록번호 502-86-31380</p>
-    </div>
-    <nav aria-label="사이트 메뉴" style="display:flex;flex-direction:column;gap:.45rem">
-      <span class="cap">사이트 메뉴</span>
-      <a href="#about">세움 소개</a><a href="#programs">주요사업</a><a href="#impact">성과·실적</a><a href="#news">소식</a><a href="#contact">문의하기</a>
-    </nav>
-    <div style="display:flex;flex-direction:column;gap:.45rem">
-      <span class="cap">자료 내려받기</span>
-      <a href="mailto:seum13@naver.com?subject=[세움] 사회적기업 인증서%20요청&body=요청 자료: 사회적기업 인증서(고용노동부)%0D%0A기관·성함: %0D%0A회신 받을 메일: %0D%0A">사회적기업 인증서 (메일 요청)</a><a href="#about">전체 연혁</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:.45rem">
-      <span class="cap">소식 채널</span>
-      <a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
-    </div>
+<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></div>
+    <p>전화 상담 <a href="tel:053-795-2013">053-795-2013</a> (청년·보호자·선생님)<br>교육 문의 <a href="tel:070-4151-0179">070-4151-0179</a> (학교·기관·기업)<br>평일 09:00–18:00 · 영업일 기준 2일 안에 답장드려요<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>교육협동조합 세움 · 대표 박호일 · 사업자등록번호 502-86-31380<br>대구광역시 수성구 유니버시아드로 66-32</p>
+    <nav class="s-f-links" aria-label="사이트 메뉴"><a href="#about">세움 소개</a><a href="#programs">주요사업</a><a href="#impact">성과·실적</a><a href="/column/">칼럼</a><a href="#news">소식</a><a href="/for-employers/">사업장 안내</a><a href="/work-experience/">취업·일경험 안내</a><a href="/about-slow-learner/">경계선지능이란?</a><a href="/daegu/">대구 지역 지원</a><a href="#contact">문의하기</a></nav>
+    <div class="s-f-links" style="font-size:.82rem"><a href="mailto:seum13@naver.com?subject=[세움] 사회적기업 인증서%20요청&body=요청 자료: 사회적기업 인증서(고용노동부)%0D%0A기관·성함: %0D%0A회신 받을 메일: %0D%0A">사회적기업 인증서 (메일 요청)</a><a href="#about">전체 연혁</a></div>
+    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5년 연속(2021–2025)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
   </div>
-  <div class="wrap"><p style="margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.25);font-size:.92rem;color:#BFDAD6">© 2026 교육협동조합 세움 · 고용노동부 인증 사회적기업 · 든든한 우리사이 지기</p></div>
 </footer>
 
 <script>
@@ -1575,37 +1443,30 @@ header{position:static !important}
     var ordered = cards.slice().sort(function(a, b){
       return isDone(a) - isDone(b);
     });
+    /* [2026-12-18] 리뉴얼: 카드 대신 큰 글씨 소식 띠(연초록·살구 번갈아)로 그린다. 판단 로직은 그대로. */
+    var tone = ['green', 'peach'], ti = 0;
     var html = ordered.map(function(c){
       if (!c || !c.title) return '';
       var closed = isClosed(c.deadline);
-      /* 마감됐는데 결과가 등록돼 있으면 '모집 마감'이 아니라 결과 카드로 보여준다 */
       var result = !!(closed && c.result_badge);
-      var border = ((c.highlight && !closed) || result) ? 'border:1px solid var(--teal);' : '';
-      var pill = result ? 'pill amber'
-               : (closed ? 'pill gray' : 'pill ' + (c.color === 'amber' ? 'amber' : 'teal'));
       var badge = result ? c.result_badge : (closed ? '모집 마감' : c.badge);
       var periodText = result
         ? (c.result_date ? fmtDate(c.result_date) + ' 발표' : '')
         : (c.deadline
             ? (closed ? fmtDate(c.deadline) + ' 접수 마감됨' : '~ ' + fmtDate(c.deadline) + ' 접수')
-            : c.period);
-      var period = periodText
-        ? '<small style="font-weight:600;color:var(--ink2)">' + esc(periodText) + '</small>' : '';
+            : '');
       var cTitle = (result && c.result_title) ? c.result_title : c.title;
       var cDesc  = (result && c.result_desc)  ? c.result_desc  : c.desc;
       var newsKey = (result && c.result_news)
         ? ' data-news="' + esc(c.result_news) + '"' : '';
-      return '<article class="card' + (closed && !result ? ' is-closed' : '') + '" style="' + border + 'display:flex;flex-direction:column;gap:.55rem">' +
-        '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">' +
-          '<span class="' + pill + '">' + esc(badge) + '</span>' + period + '</div>' +
-        '<a href="' + esc(c.link || '#programs') + '"' + newsKey + ' style="font-size:1.12rem;font-weight:700;color:var(--ink)">' +
-          esc(cTitle) + '</a>' +
-        '<small style="margin-top:auto;color:var(--ink2);line-height:1.7">' + lines(cDesc) + '</small>' +
-      '</article>';
+      var cls = (closed && !result) ? 'gray is-closed' : tone[(ti++) % 2];
+      var k = [badge, String(cDesc || '').split('\n')[0], periodText]
+        .filter(function(x){ return x; }).join(' · ');
+      return '<a class="s-news ' + cls + '" href="' + esc(c.link || '#programs') + '"' + newsKey + '>' +
+        '<span class="s-news-k">' + esc(k) + '</span>' +
+        '<b class="s-news-t">' + esc(cTitle) + '</b>' +
+        '<span class="s-news-go">자세히 보기 ⊕</span></a>';
     }).join('');
-    html += '<div style="background:var(--amber-l);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center">' +
-      '<a class="btn pr" style="justify-content:center" href="#contact">신청·문의하기 →</a>' +
-      '<small style="text-align:center;color:var(--ink2)">053-795-2013</small></div>';
     box.innerHTML = html;
     /* [2026-09-08] 결과 카드를 누르면 소식에서 그 발표글이 펼쳐진 채로 열린다 */
     var rlink = box.querySelector('a[data-news]');
@@ -1992,6 +1853,17 @@ setTimeout(function(){
     e.preventDefault();
     open(parseMailto(a), a.href);
   });
+})();
+</script>
+<script>
+/* [2026-12-18] 휴대폰 메뉴(☰) 열고 닫기. 독립 블록이라 오류가 나도 다른 기능에 영향 없음 */
+(function(){
+  var hd = document.querySelector('header.s-header'), bt = document.getElementById('sMenuBtn');
+  if (!hd || !bt) return;
+  function set(o){ hd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o ? 'true' : 'false'); bt.setAttribute('aria-label', o ? '메뉴 닫기' : '메뉴 열기'); }
+  bt.addEventListener('click', function(){ set(!hd.classList.contains('open')); });
+  hd.querySelectorAll('.menu a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); bt.focus(); } });
 })();
 </script>
 </body>
