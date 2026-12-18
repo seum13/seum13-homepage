@@ -378,34 +378,36 @@ header{position:static !important}
 <link rel="alternate" hreflang="zh-Hans" href="https://seum13.com/zh/">
 <link rel="alternate" hreflang="ja" href="https://seum13.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://seum13.com/">
-<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style></head>
+<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style><!-- [2026-12-18] 리뉴얼 공통 디자인 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/seum.css">
+</head>
 <body>
 <a href="#main" class="skip">跳到正文</a>
 
-<div class="a11y">
-    <div class="wrap">
-      <span class="tag">大邱教育合作社 · 韩国雇佣劳动部认证社会企业</span><nav class="langs" aria-label="Language"><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">English</a><a href="/zh/" lang="zh-Hans" aria-current="page">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
-      <div class="ctrl">
-        <span class="tag">字号</span>
-        <button type="button" id="tDown" aria-label="缩小字号">A−</button>
-        <button type="button" id="tUp" aria-label="放大字号" style="font-weight:700">A＋</button>
-        <button type="button" id="hcBtn" aria-pressed="false">高对比度</button>
+<!-- [2026-12-18] 리뉴얼 헤더 (한국어 홈과 같은 모양). tDown / tUp / hcBtn id 와 data-nav 는 스크립트가 쓰므로 바꾸지 말 것 -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="#home" class="brand" aria-label="SEUM教育合作社 首页"><img src="/images/logo-seum.jpg" alt="SEUM教育合作社 · 韩国雇佣劳动部认证社会企业" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="打开菜单">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="主菜单">
+        <a href="#about" data-nav="about"><span lang="en">About</span><span class="s-sr"> SEUM简介</span></a>
+        <a href="#programs" data-nav="programs"><span lang="en">Program</span><span class="s-sr"> 主要业务</span></a>
+        <a href="#impact" data-nav="impact"><span lang="en">Impact</span><span class="s-sr"> 成果·业绩</span></a>
+        <a href="/column/"><span lang="en">Story</span><span class="s-sr"> 专栏</span></a>
+        <a href="#contact" data-nav="contact"><span lang="en">Contact</span><span class="s-sr"> 咨询</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans" aria-current="page">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="显示设置">
+          <button type="button" id="tDown" aria-label="缩小字号">A−</button>
+          <button type="button" id="tUp" aria-label="放大字号" style="font-weight:700">A＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">高对比度</button>
+        </div>
       </div>
-    </div>
-</div>
-
-<header>
-  <div class="nav">
-    <div class="wrap">
-      <a href="#home" class="brand" aria-label="SEUM教育合作社 首页"><img src="/images/logo-seum.jpg" alt="SEUM教育合作社 · 韩国雇佣劳动部认证社会企业" style="height:3.3rem;width:auto;display:block;mix-blend-mode:multiply"></a>
-      <nav class="menu" aria-label="主菜单"><a href="#home" data-nav="home">首页</a>
-        <a href="#about" data-nav="about">SEUM简介</a>
-        <a href="#programs" data-nav="programs">主要业务</a>
-        <a href="#impact" data-nav="impact">成果·业绩</a>
-        <a href="/column/">专栏</a>
-            <a href="/for-employers/">用人单位</a>
-            <a href="#news" data-nav="news">动态</a>
-        <a href="#contact" data-nav="contact" class="cta">咨询</a></nav>
     </div>
   </div>
 </header>
@@ -414,165 +416,58 @@ header{position:static !important}
 
 
 <section class="view" id="v-home" aria-label="首页">
-  <div class="wrap">
-    <div class="hero">
-      <svg class="knot" aria-hidden="true" viewbox="0 0 200 200">
-        <g fill="none" stroke-width="14" stroke-linecap="round" transform="translate(100 100) rotate(45)">
-          <rect x="-70" y="-70" width="70" height="70" rx="30" stroke="#F8B527"></rect><rect x="0" y="-70" width="70" height="70" rx="30" stroke="#A38A76"></rect>
-          <rect x="-70" y="0" width="70" height="70" rx="30" stroke="#8DC63F"></rect><rect x="0" y="0" width="70" height="70" rx="30" stroke="#C7B998"></rect>
-        </g>
-      </svg>
-      <div style="display:flex;flex-direction:column;gap:1.4rem">
-        <span style="font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--teal-d)">打破界限，携手同行</span>
-        <h1>与青年一起<br><span class="hl">建立日常生活</span></h1>
-        <p class="lead" style="max-width:40ch">我们是位于大邱的社会企业和合作社，通过教育与青少年、青年，尤其是<strong style="font-weight:700;background:linear-gradient(transparent 62%,var(--amber-l) 62%)">边缘智力（慢学习者）青年</strong>一起为自立做准备。我们不是去弥补弱点，而是设计<strong style="font-weight:700">从优势出发的学习</strong>。</p>
-        <div style="display:flex;gap:.7rem;flex-wrap:wrap"><a class="btn pr" href="#contact">业务·教育咨询</a>
-          <a class="btn sec-b" href="#impact">查看成果·业绩</a></div>
-        <div style="display:flex;flex-direction:column;gap:.3rem;font-size:1rem;color:var(--ink2)"><span>电话咨询 <a href="tel:053-795-2013" style="font-weight:700;color:var(--teal-d)">053-795-2013</a> <small style="font-size:.9rem">（青年·家长·老师）</small></span>
-          <span>教育咨询 <a href="tel:070-4151-0179" style="font-weight:700;color:var(--teal-d)">070-4151-0179</a> <small style="font-size:.9rem">（学校·机构·企业）</small></span>
-          <small style="font-size:.9rem">工作日 09:00–18:00</small></div>
-        <nav aria-label="快速链接" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem"><span style="font-size:.95rem;font-weight:700;color:var(--ink2)">快速链接</span>
-          <a href="/work-experience/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">就业·工作体验项目指南</a>
-          <a href="/about-slow-learner/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">什么是边缘智力？</a>
-          <a href="/daegu/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">大邱地区支持</a>
-          <a href="/for-employers/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">用人单位指南</a></nav>
-        <span class="pill teal" style="align-self:flex-start;padding:.6rem 1.1rem;font-size:1rem">✓ 韩国雇佣劳动部认证社会企业<span style="font-weight:600;color:var(--ink2)">（2017年认证）</span></span>
-      </div>
-      <div class="card statcard" data-reveal style="box-shadow:var(--sh);padding:1.75rem">
-        <h3>SEUM的足迹</h3>
-        <div class="stat"><b><span data-count="12">12</span><i>年+</i></b><span>自2014年起持续开展的教育活动</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="90">90</span><i>项+</i></b><span>累计业务·合作实绩</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="5">5</span><i>次</i></b><span>社会价值优秀等级<br><small style="font-weight:500;color:var(--ink2)">2021 – 2025，每年</small></span></div>
-      </div>
-    </div>
+  <!-- [2026-12-18] 리뉴얼 홈 (한국어 홈과 같은 구성). 숫자·바로가기·협력기관은 성과·소개 화면과 푸터로 옮김.
+       번역 페이지는 칼럼 썸네일·모집 띠를 자동으로 바꾸지 않으므로, 새 칼럼·모집이 생기면 여기도 손으로 고친다. -->
+  <div class="s-banner" aria-hidden="true">
+    <span class="s-b-sun"></span><span class="s-b-dot s-b-dot1"></span><span class="s-b-dot s-b-dot2"></span>
+    <p class="s-b-word" lang="en">Together,<span class="s-caret">|</span></p>
+    <p class="s-b-sub">打破界限，携手同行</p>
   </div>
 
-  
-  <div class="wrap" id="homeNoticeWrap" hidden style="margin-top:1.8rem"><a class="notice-bar" id="homeNotice" href="#news">
-      <span class="pill amber">新公告</span>
-      <span class="nb-date" id="homeNoticeDate"></span>
-      <span class="nb-title" id="homeNoticeTitle"></span>
-      <span class="nb-go">查看详情 →</span>
-    </a></div>
+  <div class="s-col">
+    <div class="s-intro">
+      <h1 class="s-h1">与青年一起建立日常生活 - <span style="white-space:nowrap">SEUM教育合作社</span></h1>
+      <p>我们相信，只要具备合适的<b class="s-em">条件</b>，任何人都能做到。<br>SEUM为边缘智力（慢学习者）青年营造按自己的节奏学习和工作的环境。我们不是去弥补弱点，而是通过从<b class="s-em">优势</b>出发的学习，帮助青年的<b class="s-em">日常生活</b>更加稳固。</p>
+      <a class="s-btn" href="#about">详细了解SEUM（教育合作社）</a>
 
-      
-      <div class="wrap" style="margin-top:1.8rem">
-        <div style="display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem">
-          <h2 style="font-size:1.25rem;margin:0">来自现场的文章</h2>
-          <a href="/column/" style="font-weight:700;font-size:.95rem">查看全部专栏 →</a>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem">
-<!-- HOME-COLUMNS:START -->
-          <a href="/column/sns-content-work-experience/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">来自现场的记录 No.03</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">SNS内容制作工作体验项目：从制作内容到发布</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">挑选照片、整理文字，亲手制作卡片新闻和体验文章。这是SEUM SNS内容制作工作体验项目的活动记录。</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · SEUM教育合作社</div>
-          </a>
-          <a href="/column/step-up-money-management/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">来自现场的记录 No.04</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">自立生活 Step Up 理财课：一起分配生活费的时间</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">在自立生活 Step Up 的理财课上，我们把收入与支出、生活费与储蓄、预防金融诈骗与日常生活中的选择联系起来，一起进行了了解。</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · SEUM教育合作社</div>
-          </a>
-          <a href="/column/after-graduation/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">一起工作的方法 · 家长篇</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">学得慢一些的孩子，临近毕业时该从哪里开始？</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">“毕业以后该去哪里呢？”这是慢学习者（边缘智力）子女的家长在咨询中最常问的问题，也是最难回答的问题。</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.09.15 · Hoi</div>
-          </a>
-<!-- HOME-COLUMNS:END -->
-        </div>
-      </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1.1rem">
-      <span style="width:.7rem;height:.7rem;border-radius:999px;background:var(--teal)"></span>
-      <h2 style="font-size:clamp(1.3rem,1.9vw,1.6rem)">正在招募·宣传中</h2>
-      <a href="#news" style="margin-left:auto;font-weight:700">查看全部公告 →</a>
-    </div>
-    <div class="grid g4" id="recruitCards">
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">团体申请</span><small style="font-weight:600;color:var(--ink2)">全年 日程可协商</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">PetTalk119 携伴侣动物同行的灾难安全教育</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">学校·福利馆·机构可团体申请 · 可上门授课</small>
-      </article>
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div><span class="pill teal">常年招募</span></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">RE:Dog 动物交感小组项目</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">青少年·青年小组 · 每次4–6人</small>
-      </article>
-      <div style="background:var(--amber-l);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center"><a class="btn pr" style="justify-content:center" href="#contact">申请·咨询 →</a>
-        <small style="text-align:center;color:var(--ink2)">053-795-2013</small></div>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <span class="eyebrow">主要业务</span>
-    <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.5rem">
-      <h2 class="h-sec">通过教育为自立做准备</h2>
-      <p style="margin-left:auto;color:var(--ink2)">从自我了解到自立，我们在五个领域与您同行。</p>
-    </div>
-    <div class="grid g3">
-      <article class="card" style="grid-column:span 2;border:1px solid var(--teal);box-shadow:var(--sh);display:flex;flex-direction:column;gap:.9rem;padding:1.75rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="pill amber">核心业务</span><span class="pill teal">坚实的伙伴关系“Jigi”</span></div>
-        <h3 style="font-size:1.45rem;color:var(--ink)">边缘智力（慢学习者）青年职业与自立支持项目</h3>
-        <p style="font-size:1.12rem;font-weight:700">我们看的不是数字，而是在什么条件下能做得好。</p>
-        <p style="font-size:1.05rem;line-height:1.8">从自我了解出发，将职业规划 · 职务培训 · 现场工作体验 · 自立连成一段旅程，与青年同行。需要时，现场教练会一同前往工作单位。</p>
-        <a class="btn pr" style="margin-top:auto;align-self:flex-start" href="/jigi/">查看详情 →</a>
-      </article>
-      <a class="card" href="/for-schools/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">社会经济教育</h3><p style="color:var(--ink2);line-height:1.75">学习合作、团结、互惠等社会经济基本价值，并通过活动加以体验的教育</p></a>
-      <a class="card" href="/redog/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">动物交感教育 <small style="color:var(--teal);font-weight:700">RE:Dog</small></h3><p style="color:var(--ink2);line-height:1.75">动物辅助活动、伴侣动物理解与照护教育、照护日常流程职务培训</p></a>
-      <a class="card" href="/pettalk119/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">灾难安全教育 <small style="color:var(--teal);font-weight:700">PetTalk119</small></h3><p style="color:var(--ink2);line-height:1.75">准备求生包、携伴侣动物同行避难等，与伴侣动物一起做好灾难准备的教育</p></a>
-      <article class="card"><h3 style="font-size:1.15rem;margin-bottom:.5rem">营造地区生态系统</h3><p style="color:var(--ink2);line-height:1.75">与地区企业·机构合作，让学习、工作与生活形成良性循环</p></article>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div class="band">
-      <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem">
-        <h2 class="h-sec" style="color:#fff">数字中的SEUM</h2>
-        <small style="color:#BFDAD6">截至2026年 · 暂定统计</small>
-        <a class="btn amber-b" style="margin-left:auto" href="#impact">查看成果·业绩详情</a>
-      </div>
-      <dl class="grid g4" style="margin:0">
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="90">90</span>项<small style="font-size:.55em">+</small></dd><dt>累计业务·合作</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="20">20</span>家<small style="font-size:.55em">+</small></dd><dt>签订业务协议（MOU）的机构</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="7">7</span>次</dd><dt>表彰·获奖</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="5">5</span>种</dd><dt>自主民间资格证</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="95">95</span>%<small style="font-size:.55em">+</small></dd><dt>职务培训完成率</dt></div>
-      </dl>
-      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.25)">
-        <h3 style="font-size:1rem;color:#BFDAD6;margin-bottom:.9rem">主要认可</h3>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap"><span class="chip">韩国雇佣劳动部认证社会企业（2017）</span><span class="chip">大邱社会经济优秀企业（2023）</span>
-          <span class="chip">国会议员·大邱广域市市长表彰</span><span class="chip">社会价值评估优秀等级5次（2021–2025）</span></div>
+      <h2 class="s-h2" style="margin-top:3.75rem">SEUM带来的改变</h2>
+      <p class="s-lead" style="margin-top:.35rem">✦ 我们通过哪些工作与青年一起建立日常生活？</p>
+      <div class="s-cards">
+        <a class="s-card" href="/jigi/"><span class="s-tag">职业·自立</span><b>陪伴学得慢的青年<br>在职场中<br>站稳脚跟</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">动物交感·灾难安全</span><b>与伴侣动物一起<br>照顾内心<br>防备危机</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">地区生态系统</span><b>营造学习、工作<br>与生活相连的<br>社区</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="/for-schools/"><span class="s-tag">教育内容</span><b>开发教育<br>并在现场<br>运营</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
       </div>
     </div>
-  </div>
 
-  <div class="wrap sec" data-reveal>
-    <h2 class="h-sec" style="margin-bottom:1.5rem">合作机构·企业</h2>
-    <div class="grid g3" style="margin-bottom:1.25rem">
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">中央部委·公共机构</h3><p style="word-break:keep-all">韩国雇佣劳动部 · 劳资发展财团 · 大韩商工会议所 · 韩国燃气公社 · 韩国升降机安全公团</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">地方政府·教育厅</h3><p style="word-break:keep-all">大邱广域市 · 寿城区厅 · 大邱广域市教育厅</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">地区支持机构</h3><p style="word-break:keep-all">大邱广域市社会经济支援中心 · 大邱广域市志愿服务中心</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">大学</h3><p style="word-break:keep-all">庆北大学 · 大邱韩医大学 · 韩东大学 · 威德大学 · 启明文化大学</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">企业</h3><p style="word-break:keep-all">三星SDS · SK Siltron · 韩亚金融集团</p></div>
-    </div>
-    <div class="marquee" aria-label="合作机构"><div class="mtrack" id="logoTrack"></div></div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="background:var(--amber-l);border-radius:18px;padding:2.5rem 2.75rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem;align-items:center">
-      <div>
-        <h2 style="font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:.8rem">需要教育或合作吗？</h2>
-        <p style="font-size:1.08rem;line-height:1.8">请通过电话或邮件告诉我们。负责人会在2天内回复。</p>
+    <div class="s-section">
+      <h2 class="s-h2">来自现场的文章</h2>
+      <p class="s-lead">✦ 点击缩略图，查看SEUM老师和青年们的现场记录</p>
+      <div class="s-thumbs">
+          <a class="s-thumb dark" href="/column/sns-content-work-experience/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">SNS内容制作工作体验项目：从制作内容到发布</b><span class="s-t-meta">来自现场的记录 No.03</span></a>
+          <a class="s-thumb light" href="/column/step-up-money-management/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">自立生活 Step Up 理财课：一起分配生活费的时间</b><span class="s-t-meta">来自现场的记录 No.04</span></a>
+          <a class="s-thumb light" href="/column/after-graduation/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">学得慢一些的孩子，临近毕业时该从哪里开始？</b><span class="s-t-meta">一起工作的方法 · 家长篇 · Hoi</span></a>
+          <a class="s-thumb dark" href="/column/pet-care-job-training/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">伴侣动物照护职务培训：不是教的时间，而是亲自尝试的机会</b><span class="s-t-meta">来自现场的记录 No.02</span></a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:.7rem"><a class="lift" href="tel:053-795-2013" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">📞 咨询 053-795-2013</a>
-        <a class="lift" href="mailto:seum13@naver.com" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">✉️ seum13@naver.com</a>
-        <small style="color:var(--ink2);padding-left:.3rem">机构·业务咨询 070-4151-0179</small></div>
+      <p class="s-more" aria-hidden="true">↓ 更多</p>
+      <a class="s-btn" href="/column/">查看更多文章</a>
+    </div>
+
+    <div class="s-section">
+      <h2 class="s-h2">正在招募</h2>
+      <p class="s-lead">✦ 查看SEUM的最新消息</p>
+      <div id="homeNoticeWrap" hidden style="margin-top:1.4rem">
+        <a class="notice-bar" id="homeNotice" href="#news">
+          <span class="pill amber">新公告</span>
+          <span class="nb-date" id="homeNoticeDate"></span>
+          <span class="nb-title" id="homeNoticeTitle"></span>
+          <span class="nb-go">查看详情 →</span>
+        </a>
+      </div>
+      <div id="recruitCards">
+        <a class="s-news green" href="#programs"><span class="s-news-k">团体申请 · 学校·福利馆·机构可团体申请 · 可上门授课</span><b class="s-news-t">PetTalk119 携伴侣动物同行的灾难安全教育</b><span class="s-news-go">查看详情 ⊕</span></a>
+        <a class="s-news peach" href="#programs"><span class="s-news-k">常年招募 · 青少年·青年小组 · 每次4–6人</span><b class="s-news-t">RE:Dog 动物交感小组项目</b><span class="s-news-go">查看详情 ⊕</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1140,20 +1035,16 @@ header{position:static !important}
 </section>
 </main>
 
-<footer>
-  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:2rem">
-    <div>
-      <strong style="font-size:1.15rem">SEUM教育合作社 <small style="font-weight:500;color:#BFDAD6">SEUM Education Cooperative</small></strong>
-      <p style="margin-top:.6rem">大邱广域市寿城区 Universiade路 66-32<br>咨询·参加教育 053-795-2013 · 机构·业务 070-4151-0179<br>seum13@naver.com<br>代表 Park Ho-il · 营业执照号码 502-86-31380</p>
-    </div>
-    <nav aria-label="网站菜单" style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">网站菜单</span>
-      <a href="#about">SEUM简介</a><a href="#programs">主要业务</a><a href="#impact">成果·业绩</a><a href="#news">动态</a><a href="#contact">咨询</a></nav>
-    <div style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">资料下载</span>
-      <a href="mailto:seum13@naver.com?subject=[%EC%84%B8%EC%9B%80]%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9A%94%EC%B2%AD%20%EC%9E%90%EB%A3%8C:%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C(%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80)%0D%0A%EA%B8%B0%EA%B4%80%C2%B7%EC%84%B1%ED%95%A8:%20%0D%0A%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9D%84%20%EB%A9%94%EC%9D%BC:%20%0D%0A">社会企业认证书（邮件申请）</a><a href="#about">完整沿革</a></div>
-    <div style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">动态渠道</span>
-      <a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">Naver博客</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">KakaoTalk频道</a></div>
+<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">Naver博客</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">KakaoTalk频道</a></div>
+    <p>电话咨询 <a href="tel:053-795-2013">053-795-2013</a>（青年·家长·老师）<br>教育咨询 <a href="tel:070-4151-0179">070-4151-0179</a>（学校·机构·企业）<br>工作日 09:00–18:00 · 2个工作日内回复<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>SEUM教育合作社 · 代表 Park Ho-il · 营业执照号码 502-86-31380<br>大邱广域市寿城区 Universiade路 66-32</p>
+    <nav class="s-f-links" aria-label="网站菜单"><a href="#about">SEUM简介</a><a href="#programs">主要业务</a><a href="#impact">成果·业绩</a><a href="/column/">专栏</a><a href="#news">动态</a><a href="/for-employers/">用人单位</a><a href="/work-experience/">就业·工作体验项目指南</a><a href="/about-slow-learner/">什么是边缘智力？</a><a href="/daegu/">大邱地区支持</a><a href="#contact">咨询</a></nav>
+    <div class="s-f-links" style="font-size:.82rem"><a href="mailto:seum13@naver.com?subject=[%EC%84%B8%EC%9B%80]%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9A%94%EC%B2%AD%20%EC%9E%90%EB%A3%8C:%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C(%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80)%0D%0A%EA%B8%B0%EA%B4%80%C2%B7%EC%84%B1%ED%95%A8:%20%0D%0A%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9D%84%20%EB%A9%94%EC%9D%BC:%20%0D%0A">社会企业认证书（邮件申请）</a><a href="#about">完整沿革</a></div>
+    <p class="s-f-small">大邱教育合作社 · 韩国雇佣劳动部认证社会企业（2017）· 社会价值评估优秀等级连续5年（2021–2025）<br>合作伙伴：韩国雇佣劳动部 · 大邱广域市 · 庆北大学 · 三星SDS 等<br>© 2014–2026 SEUM Education Cooperative · 坚实的伙伴关系 Jigi</p>
   </div>
-  <div class="wrap"><p style="margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.25);font-size:.92rem;color:#BFDAD6">© 2026 SEUM教育合作社 · 韩国雇佣劳动部认证社会企业 · 坚实的伙伴关系 Jigi</p></div>
 </footer>
 
 <script>
@@ -1925,6 +1816,17 @@ setTimeout(function(){
     e.preventDefault();
     open(parseMailto(a), a.href);
   });
+})();
+</script>
+<script>
+/* [2026-12-18] 휴대폰 메뉴(☰) 열고 닫기. 독립 블록이라 오류가 나도 다른 기능에 영향 없음 */
+(function(){
+  var hd = document.querySelector('header.s-header'), bt = document.getElementById('sMenuBtn');
+  if (!hd || !bt) return;
+  function set(o){ hd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o ? 'true' : 'false'); bt.setAttribute('aria-label', o ? '关闭菜单' : '打开菜单'); }
+  bt.addEventListener('click', function(){ set(!hd.classList.contains('open')); });
+  hd.querySelectorAll('.menu a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); bt.focus(); } });
 })();
 </script>
 </body>
