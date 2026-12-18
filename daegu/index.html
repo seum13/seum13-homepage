@@ -364,13 +364,36 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "교육협동조합 세움", "description": "대구 경계선지능(느린학습자) 청년의 진로·자립 교육을 함께하는 고용노동부 인증 사회적기업", "url": "https://seum13.com/daegu/", "telephone": "+82-53-795-2013", "email": "seum13@naver.com", "foundingDate": "2014", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대구광역시", "addressLocality": "수성구", "streetAddress": "유니버시아드로 66-32"}, "areaServed": {"@type": "City", "name": "대구광역시"}, "knowsAbout": ["경계선지능", "느린학습자", "청년 진로교육", "청년 취업", "일경험"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "url": "https://seum13.com/daegu/", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "대구에 살지 않아도 참여할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "사업에 따라 다릅니다. 대구광역시 예산으로 운영되는 사업은 대구 거주자로 제한되는 경우가 많고, 중앙부처 사업은 지역 제한이 없기도 합니다. 문의해 주시면 현재 참여 가능한 사업을 안내해 드립니다."}}, {"@type": "Question", "name": "비용이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "대부분의 프로그램은 공공 지원사업으로 운영되어 참여자 비용이 없습니다. 일부 사업은 참여수당이 지급됩니다."}}, {"@type": "Question", "name": "지금 신청할 수 있는 프로그램이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "모집 중인 사업은 홈페이지 소식에서 확인하실 수 있습니다."}}, {"@type": "Question", "name": "사업장인데 청년을 채용하고 싶습니다", "acceptedAnswer": {"@type": "Answer", "text": "환영합니다. 세움은 청년을 소개하는 데서 끝나지 않고, 사업장에 함께 일하는 방법을 안내하고 현장 지원까지 함께합니다. 053-795-2013으로 연락 주세요."}}], "dateModified": "2026-12-07"}</script>
+<!-- [2026-12-18] 리뉴얼 공통 디자인. 기존 <style> 뒤에 두어 덮어쓴다 -->
+<link rel="stylesheet" href="/assets/seum.css">
 </head>
-<body>
-<header class="topbar"><div class="wrap">
-<a href="/" style="color:var(--teal-d);font-weight:800">교육협동조합 세움</a>
-<a href="/#programs">주요사업</a><a href="/#news">소식</a><a href="/#contact">문의</a>
-</div></header>
-<main class="pg">
+<body class="s-sub">
+<a href="#main" class="skip">본문으로 바로가기</a>
+<!-- [2026-12-18] 리뉴얼 공통 헤더 (홈과 같은 모양). 버튼 동작은 /assets/seum-sub.js -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="/" class="brand" aria-label="교육협동조합 세움 홈"><img src="/images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="메뉴 열기">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="/#about"><span lang="en">About</span><span class="s-sr"> 세움 소개</span></a>
+        <a href="/#programs" class="on" aria-current="page"><span lang="en">Program</span><span class="s-sr"> 주요사업</span></a>
+        <a href="/#impact"><span lang="en">Impact</span><span class="s-sr"> 성과·실적</span></a>
+        <a href="/column/"><span lang="en">Story</span><span class="s-sr"> 칼럼</span></a>
+        <a href="/#contact"><span lang="en">Contact</span><span class="s-sr"> 문의하기</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="화면 설정">
+          <button type="button" id="tDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">고대비</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="pg" id="main">
 <div class="crumb"><a href="/">홈</a> › 대구 지역 안내</div>
 <span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">대구 지역 안내</span>
 <h1 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:.6rem 0 1.2rem">대구 경계선지능·느린학습자<br>청년 지원 안내</h1>
@@ -427,4 +450,15 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 </div>
 <p style="font-size:.86rem;color:var(--ink3);margin:2.4rem 0 0;padding-top:1rem;border-top:1px solid var(--line)">2026년 12월 7일 기준으로 정리했습니다. · 최종 수정 2026.12.07 · 문의 053-795-2013</p>
 </main>
+<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></div>
+    <p>전화 상담 <a href="tel:053-795-2013">053-795-2013</a> (청년·보호자·선생님)<br>교육 문의 <a href="tel:070-4151-0179">070-4151-0179</a> (학교·기관·기업)<br>평일 09:00–18:00 · 영업일 기준 2일 안에 답장드려요<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>교육협동조합 세움 · 대표 박호일 · 사업자등록번호 502-86-31380<br>대구광역시 수성구 유니버시아드로 66-32</p>
+    <nav class="s-f-links" aria-label="사이트 메뉴"><a href="/#about">세움 소개</a><a href="/#programs">주요사업</a><a href="/#impact">성과·실적</a><a href="/column/">칼럼</a><a href="/news/">소식</a><a href="/for-employers/">사업장 안내</a><a href="/work-experience/">취업·일경험 안내</a><a href="/about-slow-learner/">경계선지능이란?</a><a href="/daegu/">대구 지역 지원</a><a href="/#contact">문의하기</a></nav>
+    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5년 연속(2021–2025)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
+  </div>
+</footer>
+<script src="/assets/seum-sub.js" defer></script>
 </body></html>
