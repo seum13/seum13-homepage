@@ -347,3 +347,19 @@ html[lang^="zh"] body,html[lang^="ja"] body{word-break:normal;line-break:strict;
 /* 영어 홈 제목은 단어가 길어 한 단계 작게 */
 html[lang="en"] .s-intro>.s-h1{font-size:1.9rem}
 @media (min-width:1000px){html[lang="en"] .s-intro>.s-h1{font-size:2.15rem}}
+
+/* [2026-12-18] 새 공지 한 줄 — 배너 바로 아래, 화면 전체 폭의 연노랑 띠 */
+.s-notice{background:#FBEFD3;border-bottom:1px solid #EAD9AE}
+#homeNoticeWrap.s-notice{margin:0}
+#homeNoticeWrap.s-notice .notice-bar{background:transparent;border:0;border-radius:0;padding:1rem 0;font-size:.94rem;gap:.4rem .9rem}
+#homeNoticeWrap.s-notice .notice-bar .nb-title{flex:1 1 14rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(0,0,0,.25)}
+.s-notice .notice-bar:hover{box-shadow:none}
+.s-notice .notice-bar:hover .nb-title{text-decoration-color:currentColor}
+.s-notice .pill.amber{background:#5A3D07;color:#fff}
+.s-notice+.s-col .s-intro{padding-top:3.4rem}
+@media (max-width:640px){.s-notice .notice-bar{padding:.85rem 0}.s-notice .notice-bar .nb-go{width:auto}}
+body.hc .s-notice{background:#fff!important;border-bottom:2px solid #000}
+body.hc .s-notice .pill.amber{background:#000!important;color:#fff!important}
+
+/* 번역 페이지: 안내 문장 바로 아래 버튼 간격 */
+.s-lead+.s-btn{margin-top:1.6rem}
