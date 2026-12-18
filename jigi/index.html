@@ -406,13 +406,36 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "지기는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "지원사업과 연계해 진행되는 과정은 참여자 비용이 없고 참여수당이 지급되는 경우가 있습니다. 자체 과정은 비용이 다르게 적용되므로 진행 중인 모집의 안내를 확인하시거나 전화로 문의해 주세요."}}, {"@type": "Question", "name": "나이가 많아도 참여할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "대상은 만 15~34세 경계선지능(느린학습자) 청년입니다. 사업별로 연령과 요건이 조금씩 다르므로 먼저 상담해 주세요."}}, {"@type": "Question", "name": "진단서가 꼭 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "사업에 따라 지능검사 결과나 관련 기관 추천서를 요구하는 경우가 있지만, 없다고 해서 상담이 불가능하지는 않습니다. 상담 뒤에 필요한 서류를 함께 정리합니다."}}, {"@type": "Question", "name": "직접 신청해야 하나요, 기관을 통해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "청년 본인과 보호자가 직접 문의하셔도 되고, 학교·복지관·청소년기관 담당자가 연계하셔도 됩니다."}}, {"@type": "Question", "name": "수업은 언제 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상·하반기 각 12주 과정으로 진행되며 주 2회 만납니다. 구체적인 요일과 시간은 회차마다 달라집니다."}}], "dateModified": "2026-12-07"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://seum13.com/"}, {"@type": "ListItem", "position": 2, "name": "지기", "item": "https://seum13.com/jigi/"}]}]}</script>
+<!-- [2026-12-18] 리뉴얼 공통 디자인. 기존 <style> 뒤에 두어 덮어쓴다 -->
+<link rel="stylesheet" href="/assets/seum.css">
 </head>
-<body>
-<header class="topbar"><div class="wrap">
-<a href="/" style="color:var(--teal-d);font-weight:800">교육협동조합 세움</a>
-<a href="/jigi/">지기</a><a href="/redog/">RE:Dog</a><a href="/pettalk119/">펫톡119</a><a href="/for-schools/">기관 출강</a><a href="/#news">소식</a><a href="/#contact">문의</a>
-</div></header>
-<main class="pg">
+<body class="s-sub">
+<a href="#main" class="skip">본문으로 바로가기</a>
+<!-- [2026-12-18] 리뉴얼 공통 헤더 (홈과 같은 모양). 버튼 동작은 /assets/seum-sub.js -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="/" class="brand" aria-label="교육협동조합 세움 홈"><img src="/images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="메뉴 열기">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="/#about"><span lang="en">About</span><span class="s-sr"> 세움 소개</span></a>
+        <a href="/#programs" class="on" aria-current="page"><span lang="en">Program</span><span class="s-sr"> 주요사업</span></a>
+        <a href="/#impact"><span lang="en">Impact</span><span class="s-sr"> 성과·실적</span></a>
+        <a href="/column/"><span lang="en">Story</span><span class="s-sr"> 칼럼</span></a>
+        <a href="/#contact"><span lang="en">Contact</span><span class="s-sr"> 문의하기</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="화면 설정">
+          <button type="button" id="tDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">고대비</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="pg" id="main">
 <div class="crumb"><a href="/">홈</a> › 주요사업 › 지기</div>
 <span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">진로자립지원사업</span>
 <h1 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:.6rem 0 .4rem">경계선지능(느린학습자) 청년<br>진로자립지원사업 '지기'</h1>
@@ -457,4 +480,15 @@ body.hc .msheet-x{background:#EFEDE6;color:#212E2B}
 <div class="rel"><strong style="color:var(--ink3);font-size:.9rem">함께 보면 좋은 글</strong><a href="/work-experience/">느린학습자(경계선지능) 청년 취업과 일경험</a><a href="/faq/">자주 묻는 질문 28가지</a><a href="/about-slow-learner/">경계선지능은 장애인가요? 뜻과 특징</a><a href="/for-employers/">사업장 담당자를 위한 안내</a></div>
 <p class="mod">2026년 12월 7일 기준으로 정리했습니다. · 최종 수정 2026.12.07 · 문의 053-795-2013</p>
 </main>
+<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></div>
+    <p>전화 상담 <a href="tel:053-795-2013">053-795-2013</a> (청년·보호자·선생님)<br>교육 문의 <a href="tel:070-4151-0179">070-4151-0179</a> (학교·기관·기업)<br>평일 09:00–18:00 · 영업일 기준 2일 안에 답장드려요<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>교육협동조합 세움 · 대표 박호일 · 사업자등록번호 502-86-31380<br>대구광역시 수성구 유니버시아드로 66-32</p>
+    <nav class="s-f-links" aria-label="사이트 메뉴"><a href="/#about">세움 소개</a><a href="/#programs">주요사업</a><a href="/#impact">성과·실적</a><a href="/column/">칼럼</a><a href="/news/">소식</a><a href="/for-employers/">사업장 안내</a><a href="/work-experience/">취업·일경험 안내</a><a href="/about-slow-learner/">경계선지능이란?</a><a href="/daegu/">대구 지역 지원</a><a href="/#contact">문의하기</a></nav>
+    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5년 연속(2021–2025)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
+  </div>
+</footer>
+<script src="/assets/seum-sub.js" defer></script>
 </body></html>

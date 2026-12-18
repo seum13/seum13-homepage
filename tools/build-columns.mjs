@@ -183,11 +183,11 @@ ${meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}">` : ''}
 ${css}
 ${COLUMN_CSS}
 </style>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
-${TOPBAR}
-<main class="pg">
+<body class="s-sub">
+${SUB_HEADER_STORY}
+<main class="pg" id="main">
 <div class="crumb"><a href="/">홈</a> › <a href="/column/">칼럼</a> › ${esc(kicker)}</div>
 <span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">${esc(kicker)}</span>
 <h1 style="font-size:clamp(1.85rem,3.1vw,2.5rem);margin:.6rem 0 0">${esc(title)}</h1>
@@ -206,6 +206,7 @@ ${rel}
 <a href="/column/">칼럼 전체 보기</a>
 </div>
 </main>
+${SUB_FOOTER}
 </body></html>`;
 }
 
@@ -268,11 +269,11 @@ function listHtml({ css, cols }) {
 ${css}
 ${LIST_CSS}
 </style>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
-${TOPBAR}
-<main class="pg">
+<body class="s-sub">
+${SUB_HEADER_STORY}
+<main class="pg" id="main">
 <div class="crumb"><a href="/">홈</a> › 칼럼</div>
 <span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">칼럼</span>
 <h1 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:.6rem 0 1.2rem">현장에서 쓰는 글</h1>
@@ -286,6 +287,7 @@ ${seriesBox(cols)}
 <a style="display:block;margin:.55rem 0;font-weight:600" href="/daegu/">대구 경계선지능·느린학습자 지원 안내</a>
 </div>
 </main>
+${SUB_FOOTER}
 </body></html>`;
 }
 
@@ -293,6 +295,73 @@ const TOPBAR = `<header class="topbar"><div class="wrap">
 <a href="/" style="color:var(--teal-d);font-weight:800">교육협동조합 세움</a>
 <a href="/column/">칼럼</a><a href="/work-experience/">일경험</a><a href="/for-employers/">사업장</a><a href="/#news">소식</a><a href="/#contact">문의</a>
 </div></header>`;
+
+/* [2026-12-18] 리뉴얼 공통 헤더·푸터 (홈과 같은 모양). 손으로 만든 하위 페이지와 같은 내용 */
+const SUB_HEAD = `<!-- [2026-12-18] 리뉴얼 공통 디자인. 기존 <style> 뒤에 두어 덮어쓴다 -->
+<link rel="stylesheet" href="/assets/seum.css">
+`;
+const SUB_HEADER_STORY = `<a href="#main" class="skip">본문으로 바로가기</a>
+<!-- [2026-12-18] 리뉴얼 공통 헤더 (홈과 같은 모양). 버튼 동작은 /assets/seum-sub.js -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="/" class="brand" aria-label="교육협동조합 세움 홈"><img src="/images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="메뉴 열기">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="/#about"><span lang="en">About</span><span class="s-sr"> 세움 소개</span></a>
+        <a href="/#programs"><span lang="en">Program</span><span class="s-sr"> 주요사업</span></a>
+        <a href="/#impact"><span lang="en">Impact</span><span class="s-sr"> 성과·실적</span></a>
+        <a href="/column/" class="on" aria-current="page"><span lang="en">Story</span><span class="s-sr"> 칼럼</span></a>
+        <a href="/#contact"><span lang="en">Contact</span><span class="s-sr"> 문의하기</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="화면 설정">
+          <button type="button" id="tDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">고대비</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>`;
+const SUB_HEADER_NONE = `<a href="#main" class="skip">본문으로 바로가기</a>
+<!-- [2026-12-18] 리뉴얼 공통 헤더 (홈과 같은 모양). 버튼 동작은 /assets/seum-sub.js -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="/" class="brand" aria-label="교육협동조합 세움 홈"><img src="/images/logo-seum.jpg" alt="교육협동조합 세움 · 고용노동부 인증 사회적기업" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="메뉴 열기">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="주요 메뉴">
+        <a href="/#about"><span lang="en">About</span><span class="s-sr"> 세움 소개</span></a>
+        <a href="/#programs"><span lang="en">Program</span><span class="s-sr"> 주요사업</span></a>
+        <a href="/#impact"><span lang="en">Impact</span><span class="s-sr"> 성과·실적</span></a>
+        <a href="/column/"><span lang="en">Story</span><span class="s-sr"> 칼럼</span></a>
+        <a href="/#contact"><span lang="en">Contact</span><span class="s-sr"> 문의하기</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko" aria-current="page">한국어</a><a href="/en/" lang="en">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="화면 설정">
+          <button type="button" id="tDown" aria-label="글자 작게">가−</button>
+          <button type="button" id="tUp" aria-label="글자 크게" style="font-weight:700">가＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">고대비</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>`;
+const SUB_FOOTER = `<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">네이버 블로그</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">인스타그램</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">카카오톡 채널</a></div>
+    <p>전화 상담 <a href="tel:053-795-2013">053-795-2013</a> (청년·보호자·선생님)<br>교육 문의 <a href="tel:070-4151-0179">070-4151-0179</a> (학교·기관·기업)<br>평일 09:00–18:00 · 영업일 기준 2일 안에 답장드려요<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>교육협동조합 세움 · 대표 박호일 · 사업자등록번호 502-86-31380<br>대구광역시 수성구 유니버시아드로 66-32</p>
+    <nav class="s-f-links" aria-label="사이트 메뉴"><a href="/#about">세움 소개</a><a href="/#programs">주요사업</a><a href="/#impact">성과·실적</a><a href="/column/">칼럼</a><a href="/news/">소식</a><a href="/for-employers/">사업장 안내</a><a href="/work-experience/">취업·일경험 안내</a><a href="/about-slow-learner/">경계선지능이란?</a><a href="/daegu/">대구 지역 지원</a><a href="/#contact">문의하기</a></nav>
+    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5년 연속(2021–2025)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
+  </div>
+</footer>
+<script src="/assets/seum-sub.js" defer></script>`;
+
 
 const COLUMN_CSS = `
 .pg{max-width:760px;margin:0 auto;padding:3.5rem 2rem 5rem}
@@ -535,14 +604,11 @@ ${link}
 ${css}
 ${NEWS_CSS}
 </style>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
-<header class="topbar"><div class="wrap">
-<a href="/" style="color:var(--teal-d);font-weight:800">교육협동조합 세움</a>
-<a href="/column/">칼럼</a><a href="/jigi/">지기</a><a href="/redog/">RE:Dog</a><a href="/pettalk119/">펫톡119</a><a href="/for-schools/">기관 출강</a><a href="/#contact">문의</a>
-</div></header>
-<main class="pg">
+<body class="s-sub">
+${SUB_HEADER_NONE}
+<main class="pg" id="main">
 <div class="crumb"><a href="/">홈</a> › 소식</div>
 <span class="eyebrow" style="color:var(--teal-d);font-weight:700;font-size:.85rem;letter-spacing:.08em">소식</span>
 <h1 style="font-size:clamp(1.8rem,3vw,2.4rem);margin:.6rem 0 .4rem">세움 소식 전체 보기</h1>
@@ -550,6 +616,7 @@ ${NEWS_CSS}
 ${blocks}
 <p class="mod">최근 소식 ${ds.length ? ds[ds.length - 1] + ' ~ ' + ds[0] : ''} · 2026년 12월 7일 기준 · 문의 053-795-2013</p>
 </main>
+${SUB_FOOTER}
 </body></html>
 `;
   await fs.mkdir(path.join(ROOT, 'news'), { recursive: true });
