@@ -378,34 +378,36 @@ header{position:static !important}
 <link rel="alternate" hreflang="zh-Hans" href="https://seum13.com/zh/">
 <link rel="alternate" hreflang="ja" href="https://seum13.com/ja/">
 <link rel="alternate" hreflang="x-default" href="https://seum13.com/">
-<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style></head>
+<style>.langs{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap}.langs a{color:#fff;font-size:.85rem;font-weight:600;padding:.15rem .5rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);text-decoration:none}.langs a[aria-current]{background:#fff;color:var(--teal-d)}</style><!-- [2026-12-18] 리뉴얼 공통 디자인 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/seum.css">
+</head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 
-<div class="a11y">
-    <div class="wrap">
-      <span class="tag">Daegu Educational Cooperative · Social Enterprise certified by the Ministry of Employment and Labor</span><nav class="langs" aria-label="Language"><a href="/" lang="ko">한국어</a><a href="/en/" lang="en" aria-current="page">English</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
-      <div class="ctrl">
-        <span class="tag">Text size</span>
-        <button type="button" id="tDown" aria-label="Smaller text">A−</button>
-        <button type="button" id="tUp" aria-label="Larger text" style="font-weight:700">A＋</button>
-        <button type="button" id="hcBtn" aria-pressed="false">High contrast</button>
+<!-- [2026-12-18] 리뉴얼 헤더 (한국어 홈과 같은 모양). tDown / tUp / hcBtn id 와 data-nav 는 스크립트가 쓰므로 바꾸지 말 것 -->
+<header class="s-header">
+  <div class="s-hwrap">
+    <a href="#home" class="brand" aria-label="SEUM Education Cooperative home"><img src="/images/logo-seum.jpg" alt="SEUM Education Cooperative · Social Enterprise certified by the Ministry of Employment and Labor" style="height:2.6rem;width:auto;display:block;mix-blend-mode:multiply"></a>
+    <button type="button" class="s-menubtn" id="sMenuBtn" aria-expanded="false" aria-controls="sMenuPanel" aria-label="Open menu">☰</button>
+    <div class="s-menupanel" id="sMenuPanel">
+      <nav class="menu" aria-label="Main menu">
+        <a href="#about" data-nav="about"><span lang="en">About</span></a>
+        <a href="#programs" data-nav="programs"><span lang="en">Program</span></a>
+        <a href="#impact" data-nav="impact"><span lang="en">Impact</span></a>
+        <a href="/column/"><span lang="en">Story</span></a>
+        <a href="#contact" data-nav="contact"><span lang="en">Contact</span></a>
+      </nav>
+      <div class="s-tools">
+        <nav class="langs" aria-label="Language"><a href="/" lang="ko">한국어</a><a href="/en/" lang="en" aria-current="page">EN</a><a href="/zh/" lang="zh-Hans">中文</a><a href="/ja/" lang="ja">日本語</a></nav>
+        <div class="ctrl" role="group" aria-label="Display settings">
+          <button type="button" id="tDown" aria-label="Smaller text">A−</button>
+          <button type="button" id="tUp" aria-label="Larger text" style="font-weight:700">A＋</button>
+          <button type="button" id="hcBtn" aria-pressed="false">High contrast</button>
+        </div>
       </div>
-    </div>
-</div>
-
-<header>
-  <div class="nav">
-    <div class="wrap">
-      <a href="#home" class="brand" aria-label="SEUM Education Cooperative home"><img src="/images/logo-seum.jpg" alt="SEUM Education Cooperative · Social Enterprise certified by the Ministry of Employment and Labor" style="height:3.3rem;width:auto;display:block;mix-blend-mode:multiply"></a>
-      <nav class="menu" aria-label="Main menu"><a href="#home" data-nav="home">Home</a>
-        <a href="#about" data-nav="about">About SEUM</a>
-        <a href="#programs" data-nav="programs">Programs</a>
-        <a href="#impact" data-nav="impact">Impact</a>
-        <a href="/column/">Column</a>
-            <a href="/for-employers/">For Employers</a>
-            <a href="#news" data-nav="news">News</a>
-        <a href="#contact" data-nav="contact" class="cta">Contact</a></nav>
     </div>
   </div>
 </header>
@@ -414,165 +416,58 @@ header{position:static !important}
 
 
 <section class="view" id="v-home" aria-label="Home">
-  <div class="wrap">
-    <div class="hero">
-      <svg class="knot" aria-hidden="true" viewbox="0 0 200 200">
-        <g fill="none" stroke-width="14" stroke-linecap="round" transform="translate(100 100) rotate(45)">
-          <rect x="-70" y="-70" width="70" height="70" rx="30" stroke="#F8B527"></rect><rect x="0" y="-70" width="70" height="70" rx="30" stroke="#A38A76"></rect>
-          <rect x="-70" y="0" width="70" height="70" rx="30" stroke="#8DC63F"></rect><rect x="0" y="0" width="70" height="70" rx="30" stroke="#C7B998"></rect>
-        </g>
-      </svg>
-      <div style="display:flex;flex-direction:column;gap:1.4rem">
-        <span style="font-size:1rem;font-weight:700;letter-spacing:.08em;color:var(--teal-d)">Breaking down boundaries, together</span>
-        <h1>Helping young people<br><span class="hl">build their everyday lives</span></h1>
-        <p class="lead" style="max-width:40ch">We are a social enterprise and cooperative in Daegu that uses education to help adolescents and young adults, especially <strong style="font-weight:700;background:linear-gradient(transparent 62%,var(--amber-l) 62%)">young adults with borderline intellectual functioning (slow learners)</strong>, prepare for independent living. Instead of filling in weaknesses, we design <strong style="font-weight:700">learning that starts from strengths</strong>.</p>
-        <div style="display:flex;gap:.7rem;flex-wrap:wrap"><a class="btn pr" href="#contact">Program &amp; training inquiries</a>
-          <a class="btn sec-b" href="#impact">See our impact</a></div>
-        <div style="display:flex;flex-direction:column;gap:.3rem;font-size:1rem;color:var(--ink2)"><span>Phone consultation <a href="tel:053-795-2013" style="font-weight:700;color:var(--teal-d)">053-795-2013</a> <small style="font-size:.9rem">(young people, parents and guardians, teachers)</small></span>
-          <span>Training inquiries <a href="tel:070-4151-0179" style="font-weight:700;color:var(--teal-d)">070-4151-0179</a> <small style="font-size:.9rem">(schools, organizations, companies)</small></span>
-          <small style="font-size:.9rem">Weekdays 09:00–18:00</small></div>
-        <nav aria-label="Quick links" style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem"><span style="font-size:.95rem;font-weight:700;color:var(--ink2)">Quick links</span>
-          <a href="/work-experience/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">Jobs &amp; work experience program</a>
-          <a href="/about-slow-learner/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">What is borderline intellectual functioning?</a>
-          <a href="/daegu/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">Support in Daegu</a>
-          <a href="/for-employers/" style="display:inline-block;padding:.55rem 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:600;font-size:.95rem">For employers</a></nav>
-        <span class="pill teal" style="align-self:flex-start;padding:.6rem 1.1rem;font-size:1rem">✓ Social Enterprise certified by the Ministry of Employment and Labor <span style="font-weight:600;color:var(--ink2)">(certified in 2017)</span></span>
-      </div>
-      <div class="card statcard" data-reveal style="box-shadow:var(--sh);padding:1.75rem">
-        <h3>SEUM's journey</h3>
-        <div class="stat"><b><span data-count="12">12</span><i>+ yrs</i></b><span>Educational work since 2014</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="90">90</span><i>+</i></b><span>Cumulative projects and partnerships</span></div>
-        <div class="divider"></div>
-        <div class="stat"><b><span data-count="5">5</span><i>&nbsp;times</i></b><span>Excellent rating in social value measurement<br><small style="font-weight:500;color:var(--ink2)">2021 – 2025, every year</small></span></div>
-      </div>
-    </div>
+  <!-- [2026-12-18] 리뉴얼 홈 (한국어 홈과 같은 구성). 숫자·바로가기·협력기관은 성과·소개 화면과 푸터로 옮김.
+       번역 페이지는 칼럼 썸네일·모집 띠를 자동으로 바꾸지 않으므로, 새 칼럼·모집이 생기면 여기도 손으로 고친다. -->
+  <div class="s-banner" aria-hidden="true">
+    <span class="s-b-sun"></span><span class="s-b-dot s-b-dot1"></span><span class="s-b-dot s-b-dot2"></span>
+    <p class="s-b-word" lang="en">Together,<span class="s-caret">|</span></p>
+    <p class="s-b-sub">Breaking down boundaries, together</p>
   </div>
 
-  
-  <div class="wrap" id="homeNoticeWrap" hidden style="margin-top:1.8rem"><a class="notice-bar" id="homeNotice" href="#news">
-      <span class="pill amber">New notice</span>
-      <span class="nb-date" id="homeNoticeDate"></span>
-      <span class="nb-title" id="homeNoticeTitle"></span>
-      <span class="nb-go">Read more →</span>
-    </a></div>
+  <div class="s-col">
+    <div class="s-intro">
+      <h1 class="s-h1">Building young people’s everyday lives together - SEUM Education Cooperative</h1>
+      <p>We believe anyone can succeed when the right <b class="s-em">conditions</b> are in place.<br>SEUM creates environments where young adults with borderline intellectual functioning (slow learners) can learn and work at their own pace. Instead of filling in weaknesses, we start from <b class="s-em">strengths</b>, helping each young person build a steadier <b class="s-em">everyday life</b>.</p>
+      <a class="s-btn" href="#about">Learn more about SEUM (Education Cooperative)</a>
 
-      
-      <div class="wrap" style="margin-top:1.8rem">
-        <div style="display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:.9rem">
-          <h2 style="font-size:1.25rem;margin:0">Writing from the field</h2>
-          <a href="/column/" style="font-weight:700;font-size:.95rem">See all columns →</a>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem">
-<!-- HOME-COLUMNS:START -->
-          <a href="/column/sns-content-work-experience/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">Writing from the Field No.03</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">SNS content creation work experience program: from making content to getting it posted</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">They chose photos, organized the text, and made card news and review posts themselves. This is a record of SEUM's SNS content creation work experience program.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · SEUM Education Cooperative</div>
-          </a>
-          <a href="/column/step-up-money-management/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">Writing from the Field No.04</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">Independent Living Step Up, money management: talking through living costs together</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">In the money management sessions of Independent Living Step Up, we looked at income and spending, living costs and savings, and preventing financial fraud, connecting each to everyday choices.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.10.09 · SEUM Education Cooperative</div>
-          </a>
-          <a href="/column/after-graduation/" style="display:block;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1.4rem 1.6rem;color:inherit;text-decoration:none">
-            <div style="color:var(--teal-d);font-weight:700;font-size:.82rem;letter-spacing:.06em">Working Together · For Parents</div>
-            <div style="font-weight:700;font-size:1.1rem;margin:.45rem 0 .5rem;line-height:1.45">My child learns at a slower pace. As graduation approaches, where do we begin?</div>
-            <div style="color:var(--ink2);font-size:.95rem;line-height:1.65">"Where should my child go after graduation?" This is the question we hear most often in consultations with parents of children who are slow learners (borderline intellectual functioning). It is also one of the hardest to answer.</div>
-            <div style="color:var(--ink3);font-size:.87rem;margin-top:.7rem">2026.09.15 · Hoi</div>
-          </a>
-<!-- HOME-COLUMNS:END -->
-        </div>
-      </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:1.1rem">
-      <span style="width:.7rem;height:.7rem;border-radius:999px;background:var(--teal)"></span>
-      <h2 style="font-size:clamp(1.3rem,1.9vw,1.6rem)">Now recruiting &amp; announcing</h2>
-      <a href="#news" style="margin-left:auto;font-weight:700">See all notices →</a>
-    </div>
-    <div class="grid g4" id="recruitCards">
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="pill teal">Group applications</span><small style="font-weight:600;color:var(--ink2)">Dates arranged year-round</small></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">PetTalk119 disaster safety education with companion animals</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">Group applications from schools, welfare centers and organizations · On-site sessions available</small>
-      </article>
-      <article class="card" style="display:flex;flex-direction:column;gap:.55rem">
-        <div><span class="pill teal">Open enrollment</span></div>
-        <a href="#programs" style="font-size:1.12rem;font-weight:700;color:var(--ink)">RE:Dog small-group animal interaction program</a>
-        <small style="margin-top:auto;color:var(--ink2);line-height:1.7">Small groups of adolescents and young adults · 4–6 people per session</small>
-      </article>
-      <div style="background:var(--amber-l);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem;justify-content:center"><a class="btn pr" style="justify-content:center" href="#contact">Apply or ask →</a>
-        <small style="text-align:center;color:var(--ink2)">053-795-2013</small></div>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <span class="eyebrow">Programs</span>
-    <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.5rem">
-      <h2 class="h-sec">Preparing for independence through education</h2>
-      <p style="margin-left:auto;color:var(--ink2)">From self-understanding to independence, we walk alongside young people in five areas.</p>
-    </div>
-    <div class="grid g3">
-      <article class="card" style="grid-column:span 2;border:1px solid var(--teal);box-shadow:var(--sh);display:flex;flex-direction:column;gap:.9rem;padding:1.75rem">
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap"><span class="pill amber">Core program</span><span class="pill teal">‘JIGI’ – Our Reliable Bond</span></div>
-        <h3 style="font-size:1.45rem;color:var(--ink)">Career &amp; Independence Support Program for young adults with borderline intellectual functioning (slow learners)</h3>
-        <p style="font-size:1.12rem;font-weight:700">Rather than looking at numbers, we look together at the conditions in which each person does well.</p>
-        <p style="font-size:1.05rem;line-height:1.8">Starting with self-understanding, we accompany young people on one journey through career planning, job training, on-site work experience, and independent living. When needed, a job coach goes to the workplace with them.</p>
-        <a class="btn pr" style="margin-top:auto;align-self:flex-start" href="/jigi/">Read more →</a>
-      </article>
-      <a class="card" href="/for-schools/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">Social economy education</h3><p style="color:var(--ink2);line-height:1.75">Education to learn the core values of the social economy (cooperation, solidarity and reciprocity) and experience them through activities</p></a>
-      <a class="card" href="/redog/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">Animal interaction education <small style="color:var(--teal);font-weight:700">RE:Dog</small></h3><p style="color:var(--ink2);line-height:1.75">Animal-assisted activities, education on understanding and caring for companion animals, and job training in care routines</p></a>
-      <a class="card" href="/pettalk119/" style="text-decoration:none;color:inherit"><h3 style="font-size:1.15rem;margin-bottom:.5rem">Disaster safety education <small style="color:var(--teal);font-weight:700">PetTalk119</small></h3><p style="color:var(--ink2);line-height:1.75">Disaster preparedness education with companion animals, such as survival bags and evacuating together</p></a>
-      <article class="card"><h3 style="font-size:1.15rem;margin-bottom:.5rem">Building a local ecosystem</h3><p style="color:var(--ink2);line-height:1.75">Working with local companies and organizations so that learning, work and life support each other</p></article>
-    </div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div class="band">
-      <div style="display:flex;align-items:flex-end;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem">
-        <h2 class="h-sec" style="color:#fff">SEUM in numbers</h2>
-        <small style="color:#BFDAD6">As of 2026 · Provisional figures</small>
-        <a class="btn amber-b" style="margin-left:auto" href="#impact">See impact in detail</a>
-      </div>
-      <dl class="grid g4" style="margin:0">
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="90">90</span><small style="font-size:.55em">+</small></dd><dt>Cumulative projects &amp; partnerships</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="20">20</span><small style="font-size:.55em">+</small></dd><dt>Partner organizations (MOU)</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="7">7</span></dd><dt>Commendations &amp; awards</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="5">5</span></dd><dt>In-house private certifications</dt></div>
-        <div class="bandstat"><dd class="bignum" style="margin:0"><span data-count="95">95</span>%<small style="font-size:.55em">+</small></dd><dt>Job training completion rate</dt></div>
-      </dl>
-      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.25)">
-        <h3 style="font-size:1rem;color:#BFDAD6;margin-bottom:.9rem">Key recognitions</h3>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap"><span class="chip">Social Enterprise certified by the Ministry of Employment and Labor (2017)</span><span class="chip">Daegu Outstanding Social Economy Enterprise (2023)</span>
-          <span class="chip">Commendations from a National Assembly member and the Mayor of Daegu Metropolitan City</span><span class="chip">Excellent rating in social value measurement, 5 times (2021–2025)</span></div>
+      <h2 class="s-h2" style="margin-top:3.75rem">What SEUM changes</h2>
+      <p class="s-lead" style="margin-top:.35rem">✦ How do we help young people build their everyday lives?</p>
+      <div class="s-cards">
+        <a class="s-card" href="/jigi/"><span class="s-tag">Career &amp; independence</span><b>Helping young adults<br>who learn slowly<br>stand at work</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">Animals · Disaster safety</span><b>Caring for hearts<br>with animals and<br>preparing for crises</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="#programs"><span class="s-tag">Local ecosystem</span><b>Building towns<br>where learning, work<br>and life connect</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
+        <a class="s-card" href="/for-schools/"><span class="s-tag">Educational content</span><b>Creating education<br>and running it<br>in the field</b><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.2"><circle cx="10" cy="10" r="8.4"/><path d="M10 6v8M6 10h8"/></svg></a>
       </div>
     </div>
-  </div>
 
-  <div class="wrap sec" data-reveal>
-    <h2 class="h-sec" style="margin-bottom:1.5rem">Partner organizations &amp; companies</h2>
-    <div class="grid g3" style="margin-bottom:1.25rem">
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">Central government &amp; public institutions</h3><p style="word-break:keep-all">Ministry of Employment and Labor · Korea Labor Foundation · Korea Chamber of Commerce and Industry · Korea Gas Corporation · Korea Elevator Safety Agency</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">Local governments &amp; offices of education</h3><p style="word-break:keep-all">Daegu Metropolitan City · Suseong-gu Office · Daegu Metropolitan Office of Education</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">Local support organizations</h3><p style="word-break:keep-all">Daegu Social Economy Support Center · Daegu Volunteer Center</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">Universities</h3><p style="word-break:keep-all">Kyungpook National University · Daegu Haany University · Handong Global University · Uiduk University · Keimyung College University</p></div>
-      <div class="card"><h3 style="font-size:.95rem;color:var(--teal);margin-bottom:.5rem">Companies</h3><p style="word-break:keep-all">Samsung SDS · SK siltron · Hana Financial Group</p></div>
-    </div>
-    <div class="marquee" aria-label="Partner organizations"><div class="mtrack" id="logoTrack"></div></div>
-  </div>
-
-  <div class="wrap sec" data-reveal>
-    <div style="background:var(--amber-l);border-radius:18px;padding:2.5rem 2.75rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:2rem;align-items:center">
-      <div>
-        <h2 style="font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:.8rem">Looking for training or a partnership?</h2>
-        <p style="font-size:1.08rem;line-height:1.8">Let us know by phone or email. Our staff will reply within 2 days.</p>
+    <div class="s-section">
+      <h2 class="s-h2">Writing from the field</h2>
+      <p class="s-lead">✦ Tap a thumbnail to read field notes from SEUM teachers and young people</p>
+      <div class="s-thumbs">
+          <a class="s-thumb dark" href="/column/sns-content-work-experience/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">SNS content creation work experience program: from making content to getting it posted</b><span class="s-t-meta">Writing from the Field No.03</span></a>
+          <a class="s-thumb light" href="/column/step-up-money-management/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">Independent Living Step Up, money management: talking through living costs together</b><span class="s-t-meta">Writing from the Field No.04</span></a>
+          <a class="s-thumb light" href="/column/after-graduation/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">My child learns at a slower pace. As graduation approaches, where do we begin?</b><span class="s-t-meta">Working Together · For Parents · Hoi</span></a>
+          <a class="s-thumb dark" href="/column/pet-care-job-training/"><span class="s-t-h" aria-hidden="true"></span><span class="s-t-v" aria-hidden="true"></span><span class="s-t-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="s-t-title">Pet care job training: not a time for teaching, but a chance to try</b><span class="s-t-meta">Writing from the Field No.02</span></a>
       </div>
-      <div style="display:flex;flex-direction:column;gap:.7rem"><a class="lift" href="tel:053-795-2013" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">📞 Contact 053-795-2013</a>
-        <a class="lift" href="mailto:seum13@naver.com" style="background:var(--surface);border-radius:1rem;padding:1rem 1.3rem;font-size:1.12rem;font-weight:700;color:var(--teal-d)">✉️ seum13@naver.com</a>
-        <small style="color:var(--ink2);padding-left:.3rem">Organizations &amp; partnerships 070-4151-0179</small></div>
+      <p class="s-more" aria-hidden="true">↓ More</p>
+      <a class="s-btn" href="/column/">See more columns</a>
+    </div>
+
+    <div class="s-section">
+      <h2 class="s-h2">Now recruiting</h2>
+      <p class="s-lead">✦ Check SEUM’s latest news</p>
+      <div id="homeNoticeWrap" hidden style="margin-top:1.4rem">
+        <a class="notice-bar" id="homeNotice" href="#news">
+          <span class="pill amber">New notice</span>
+          <span class="nb-date" id="homeNoticeDate"></span>
+          <span class="nb-title" id="homeNoticeTitle"></span>
+          <span class="nb-go">Read more →</span>
+        </a>
+      </div>
+      <div id="recruitCards">
+        <a class="s-news green" href="#programs"><span class="s-news-k">Group applications · Schools, welfare centers and organizations · On-site sessions available</span><b class="s-news-t">PetTalk119 disaster safety education with companion animals</b><span class="s-news-go">Read more ⊕</span></a>
+        <a class="s-news peach" href="#programs"><span class="s-news-k">Open enrollment · Small groups of adolescents and young adults · 4–6 people per session</span><b class="s-news-t">RE:Dog small-group animal interaction program</b><span class="s-news-go">Read more ⊕</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1140,20 +1035,16 @@ header{position:static !important}
 </section>
 </main>
 
-<footer>
-  <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:2rem">
-    <div>
-      <strong style="font-size:1.15rem">SEUM <small style="font-weight:500;color:#BFDAD6">Education Cooperative</small></strong>
-      <p style="margin-top:.6rem">66-32 Universiade-ro, Suseong-gu, Daegu<br>Consultation &amp; program participation 053-795-2013 · Organizations &amp; partnerships 070-4151-0179<br>seum13@naver.com<br>Representative: Park Ho-il · Business registration number 502-86-31380</p>
-    </div>
-    <nav aria-label="Site menu" style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">Site menu</span>
-      <a href="#about">About SEUM</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
-    <div style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">Downloads</span>
-      <a href="mailto:seum13@naver.com?subject=[%EC%84%B8%EC%9B%80]%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9A%94%EC%B2%AD%20%EC%9E%90%EB%A3%8C:%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C(%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80)%0D%0A%EA%B8%B0%EA%B4%80%C2%B7%EC%84%B1%ED%95%A8:%20%0D%0A%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9D%84%20%EB%A9%94%EC%9D%BC:%20%0D%0A">Social Enterprise Certificate (request by email)</a><a href="#about">Full history</a></div>
-    <div style="display:flex;flex-direction:column;gap:.45rem"><span class="cap">News channels</span>
-      <a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">Naver Blog</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">KakaoTalk Channel</a></div>
+<footer class="s-footer">
+  <div class="s-fwrap">
+    <b class="s-f-cap">CONTACT</b>
+    <div class="s-f-links"><a href="https://blog.naver.com/seum13" target="_blank" rel="noopener noreferrer">Naver Blog</a><a href="https://www.instagram.com/seum_coop" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://pf.kakao.com/_JmNbl" target="_blank" rel="noopener noreferrer">KakaoTalk Channel</a></div>
+    <p>Phone consultation <a href="tel:053-795-2013">053-795-2013</a> (young people, parents and guardians, teachers)<br>Training inquiries <a href="tel:070-4151-0179">070-4151-0179</a> (schools, organizations, companies)<br>Weekdays 09:00–18:00 · We reply within 2 business days<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
+    <p>SEUM Education Cooperative · Representative: Park Ho-il · Business registration number 502-86-31380<br>66-32 Universiade-ro, Suseong-gu, Daegu</p>
+    <nav class="s-f-links" aria-label="Site menu"><a href="#about">About SEUM</a><a href="#programs">Programs</a><a href="#impact">Impact</a><a href="/column/">Column</a><a href="#news">News</a><a href="/for-employers/">For Employers</a><a href="/work-experience/">Jobs &amp; work experience program</a><a href="/about-slow-learner/">What is borderline intellectual functioning?</a><a href="/daegu/">Support in Daegu</a><a href="#contact">Contact</a></nav>
+    <div class="s-f-links" style="font-size:.82rem"><a href="mailto:seum13@naver.com?subject=[%EC%84%B8%EC%9B%80]%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EC%9A%94%EC%B2%AD%20%EC%9E%90%EB%A3%8C:%20%EC%82%AC%ED%9A%8C%EC%A0%81%EA%B8%B0%EC%97%85%20%EC%9D%B8%EC%A6%9D%EC%84%9C(%EA%B3%A0%EC%9A%A9%EB%85%B8%EB%8F%99%EB%B6%80)%0D%0A%EA%B8%B0%EA%B4%80%C2%B7%EC%84%B1%ED%95%A8:%20%0D%0A%ED%9A%8C%EC%8B%A0%20%EB%B0%9B%EC%9D%84%20%EB%A9%94%EC%9D%BC:%20%0D%0A">Social Enterprise Certificate (request by email)</a><a href="#about">Full history</a></div>
+    <p class="s-f-small">Daegu Educational Cooperative · Social Enterprise certified by the Ministry of Employment and Labor (2017) · Excellent rating in social value measurement, 5 years in a row (2021–2025)<br>Partners: Ministry of Employment and Labor · Daegu Metropolitan City · Kyungpook National University · Samsung SDS and more<br>© 2014–2026 SEUM Education Cooperative · JIGI – Our Reliable Bond</p>
   </div>
-  <div class="wrap"><p style="margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.25);font-size:.92rem;color:#BFDAD6">© 2026 SEUM Education Cooperative · Social Enterprise certified by the Ministry of Employment and Labor · JIGI – Our Reliable Bond</p></div>
 </footer>
 
 <script>
@@ -1925,6 +1816,17 @@ setTimeout(function(){
     e.preventDefault();
     open(parseMailto(a), a.href);
   });
+})();
+</script>
+<script>
+/* [2026-12-18] 휴대폰 메뉴(☰) 열고 닫기. 독립 블록이라 오류가 나도 다른 기능에 영향 없음 */
+(function(){
+  var hd = document.querySelector('header.s-header'), bt = document.getElementById('sMenuBtn');
+  if (!hd || !bt) return;
+  function set(o){ hd.classList.toggle('open', o); bt.setAttribute('aria-expanded', o ? 'true' : 'false'); bt.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+  bt.addEventListener('click', function(){ set(!hd.classList.contains('open')); });
+  hd.querySelectorAll('.menu a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && hd.classList.contains('open')) { set(false); bt.focus(); } });
 })();
 </script>
 </body>
