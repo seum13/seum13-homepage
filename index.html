@@ -426,6 +426,18 @@ header{position:static !important}
     <p class="s-b-sub">경계를 허물어, 함께</p>
   </div>
 
+  <!-- [2026-12-18] 새 공지 한 줄: 배너 바로 아래로 옮김 (data/news.json 의 최신 '공지', 14일 지나면 자동으로 숨김) -->
+  <div id="homeNoticeWrap" class="s-notice" hidden>
+    <div class="s-col">
+      <a class="notice-bar" id="homeNotice" href="#news">
+        <span class="pill amber">새 공지</span>
+        <span class="nb-date" id="homeNoticeDate"></span>
+        <span class="nb-title" id="homeNoticeTitle"></span>
+        <span class="nb-go">자세히 보기 →</span>
+      </a>
+    </div>
+  </div>
+
   <div class="s-col">
     <div class="s-intro">
       <h1 class="s-h1">청년의 일상을 함께 세우는 - <span style="white-space:nowrap">교육협동조합 세움</span></h1>
@@ -460,16 +472,7 @@ header{position:static !important}
 
     <div class="s-section">
       <h2 class="s-h2">지금 모집 중</h2>
-      <p class="s-lead">✦ 가장 최근의 세움 소식을 확인하세요</p>
-      <!-- 최근 공지 한 줄 (data/news.json 의 최신 '공지'가 자동으로 뜬다. 없으면 안 보임) -->
-      <div id="homeNoticeWrap" hidden style="margin-top:1.4rem">
-        <a class="notice-bar" id="homeNotice" href="#news">
-          <span class="pill amber">새 공지</span>
-          <span class="nb-date" id="homeNoticeDate"></span>
-          <span class="nb-title" id="homeNoticeTitle"></span>
-          <span class="nb-go">자세히 보기 →</span>
-        </a>
-      </div>
+      <p class="s-lead">✦ 지금 신청할 수 있는 세움 프로그램이에요</p>
       <!-- 모집 띠는 data/recruit.json 에서 자동으로 그린다(관리 화면 '모집 안내'). 아래는 못 읽었을 때의 안전장치 -->
       <div id="recruitCards">
         <a class="s-news green" href="#programs"><span class="s-news-k">단체 신청 · 학교·복지관·기관 단체 신청 · 출강 가능</span><b class="s-news-t">펫톡119 반려동물 동반 재난안전 교육</b><span class="s-news-go">자세히 보기 ⊕</span></a>
