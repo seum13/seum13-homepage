@@ -363,3 +363,71 @@ body.hc .s-notice .pill.amber{background:#000!important;color:#fff!important}
 
 /* 번역 페이지: 안내 문장 바로 아래 버튼 간격 */
 .s-lead+.s-btn{margin-top:1.6rem}
+
+/* ══════════════════════════════════════════════════════════════
+   [2026-12-21] 머리말 오른쪽 버튼 정리 — 언어 / 글자 크기 / 고대비를 세 묶음으로 나눔
+   (대표님: 버튼이 몰려 있어 구분이 안 된다)
+   · 언어: 회색 받침 하나에 4개를 붙여 "한 묶음"으로, 앞에 지구 모양
+   · 글자 크기: 가−·가+ 두 개를 붙인 한 쌍
+   · 고대비: 따로 떨어진 버튼, 앞에 ◐
+   · 묶음 사이에 세로선
+   ══════════════════════════════════════════════════════════════ */
+.s-tools{gap:0}
+.s-tools .langs{gap:0;align-items:center;background:#F1F0EC;border-radius:7px;padding:3px 3px 3px 2.1rem;position:relative}
+.s-tools .langs::before{content:"";position:absolute;left:.7rem;top:50%;width:1rem;height:1rem;margin-top:-.5rem;background:var(--muted-strong);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5M12 2.5C9.4 5.3 8.1 8.5 8.1 12s1.3 6.7 3.9 9.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.s-tools .langs a{border:0;background:transparent;min-height:2.25rem;min-width:2.5rem;border-radius:5px;color:var(--muted-strong)}
+.s-tools .langs a:hover{background:#fff;color:var(--ink)}
+.s-tools .langs a[aria-current]{background:#fff;color:var(--green);box-shadow:0 0 0 1px rgba(55,53,47,.18);font-weight:800}
+.s-tools .ctrl{gap:0;align-items:center;margin-left:1rem;padding-left:1rem;border-left:1px solid rgba(55,53,47,.18)}
+.s-tools .ctrl #tDown{border-radius:5px 0 0 5px}
+.s-tools .ctrl #tUp{border-radius:0 5px 5px 0;margin-left:-1px}
+.s-tools .ctrl #hcBtn{margin-left:.6rem;gap:.3rem;padding:0 .7rem}
+.s-tools .ctrl #hcBtn::before{content:"◐";font-size:.95rem;line-height:1}
+.s-tools .ctrl button{font-size:.8rem}
+body.hc .s-tools .langs{background:#fff;box-shadow:inset 0 0 0 2px #000}
+body.hc .s-tools .langs a{color:#000}
+body.hc .s-tools .langs a[aria-current]{background:#000;color:#fff}
+body.hc .s-tools .ctrl{border-left-color:#000}
+/* 태블릿·작은 노트북(1180px 이하)에서는 메뉴가 두 줄로 밀리므로 ☰ 메뉴로 접는다 */
+@media (max-width:1180px){
+  .s-menubtn{display:inline-flex;align-items:center;justify-content:center}
+  .s-hwrap{position:relative}
+  .s-menupanel{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 24px 1.2rem;gap:.8rem}
+  header.s-header.open .s-menupanel{display:flex}
+  header.s-header .menu{margin:0;flex-direction:column;gap:0;align-items:stretch}
+  header.s-header .menu a{padding:.8rem 0;font-size:1rem;border-bottom:1px solid var(--line)}
+  header.s-header .menu a.on{border-bottom-color:var(--green)}
+  .s-tools{flex-direction:column;align-items:stretch;gap:.7rem;padding-top:.3rem}
+  .s-tools .langs{align-self:flex-start}
+  .s-tools .ctrl{margin-left:0;padding-left:0;border-left:0}
+}
+@media (max-width:900px){
+  .s-tools{flex-direction:column;align-items:stretch;gap:.7rem;padding-top:.3rem}
+  .s-tools .langs{align-self:flex-start}
+  .s-tools .ctrl{margin-left:0;padding-left:0;border-left:0}
+}
+
+/* ══════════════════════════════════════════════════════════════
+   [2026-12-21] 새 공지 — 메뉴 바로 아래·배너 위, 진한 세움 노랑 띠로 크게
+   (대표님: 새 공지가 전혀 눈에 띄지 않는다)
+   ══════════════════════════════════════════════════════════════ */
+.s-notice{background:#E9A93C;border:0}
+#homeNoticeWrap.s-notice .notice-bar{padding:1.05rem 0;font-size:1rem;gap:.5rem 1rem;color:#1E1A10}
+#homeNoticeWrap.s-notice .notice-bar .nb-title{font-weight:800;text-decoration:none;color:#1E1A10}
+.s-notice .notice-bar .nb-date{color:#3B2A05;font-weight:700}
+.s-notice .pill.amber{background:#17362B;color:#fff;font-size:.85rem;font-weight:800;padding:.3rem .7rem;gap:.4rem}
+.s-notice .pill.amber::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:#F7D774;animation:sNoticeBlink 1.6s ease-in-out infinite}
+@keyframes sNoticeBlink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.s-notice .pill.amber::before{animation:none}}
+.s-notice .notice-bar .nb-go{background:#17362B;color:#fff;border-radius:5px;padding:.5rem .95rem;font-size:.88rem}
+.s-notice .notice-bar:hover .nb-go{background:#0E241C}
+.s-notice .notice-bar:hover .nb-title{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+  #homeNoticeWrap.s-notice .notice-bar{padding:.9rem 0;font-size:.95rem}
+  .s-notice .notice-bar .nb-go{width:auto;padding:.45rem .85rem}
+}
+body.hc .s-notice{background:#fff!important;border-top:3px solid #000;border-bottom:3px solid #000}
+body.hc .s-notice .notice-bar .nb-go{background:#000;color:#fff}
