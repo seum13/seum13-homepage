@@ -431,3 +431,30 @@ body.hc .s-tools .ctrl{border-left-color:#000}
 }
 body.hc .s-notice{background:#fff!important;border-top:3px solid #000;border-bottom:3px solid #000}
 body.hc .s-notice .notice-bar .nb-go{background:#000;color:#fff}
+
+/* ══════════════════════════════════════════════════════════════
+   [2026-12-21 오후] 대표님 선택 반영
+   · 머리말 버튼 순서: 글자 크기(가−·가+) → 고대비 → 언어
+   · 새 공지: 시안 B — Together 배너와 대표 제목 사이, 배너 아래쪽에 반쯤 걸친 흰 카드
+   ══════════════════════════════════════════════════════════════ */
+.s-tools .ctrl{order:1;margin:0 1rem 0 0;padding:0 1rem 0 0;border-left:0;border-right:1px solid rgba(55,53,47,.18)}
+.s-tools .langs{order:2}
+@media (max-width:1180px){.s-tools .ctrl{margin:0;padding:0;border-right:0}}
+body.hc .s-tools .ctrl{border-right-color:#000}
+
+#homeNoticeWrap.s-notice{background:none;border:0;margin:-2.6rem 0 0;position:relative;z-index:2}
+#homeNoticeWrap.s-notice .notice-bar{background:#fff;border:1px solid rgba(55,53,47,.14);border-top:4px solid #E9A93C;border-radius:8px;
+  padding:1.25rem 1.5rem;box-shadow:0 10px 28px rgba(23,54,43,.16);gap:.4rem 1rem;font-size:1rem;color:#1E1A10}
+#homeNoticeWrap.s-notice .notice-bar:hover{box-shadow:0 12px 32px rgba(23,54,43,.22)}
+.s-notice .pill.amber{background:#17362B;color:#fff;font-weight:800}
+.s-notice .pill.amber::before{display:none}
+.s-notice .notice-bar .nb-date{color:#6F6E69}
+#homeNoticeWrap.s-notice .notice-bar .nb-title{font-weight:800;color:#1E1A10;text-decoration:none}
+.s-notice .notice-bar .nb-go{background:#17362B;color:#fff;border-radius:5px;padding:.5rem .95rem;font-size:.88rem}
+@media (max-width:640px){#homeNoticeWrap.s-notice .notice-bar{padding:1.1rem 1.2rem}}
+body.hc #homeNoticeWrap.s-notice{background:none!important;border:0!important}
+body.hc #homeNoticeWrap.s-notice .notice-bar{border:3px solid #000;box-shadow:none}
+@media (max-width:900px){
+  #homeNoticeWrap.s-notice .notice-bar .nb-title{flex:1 1 100%;order:3}
+  #homeNoticeWrap.s-notice .notice-bar .nb-go{order:4;width:auto}
+}

@@ -420,7 +420,13 @@ header{position:static !important}
 <!-- ============================== 홈 ============================== -->
 <section class="view" id="v-home" aria-label="홈">
   <!-- [2026-12-18] 리뉴얼 홈 (시안 '4차 · 홈 전체'). 숫자·바로가기·협력기관은 성과·소개 화면과 푸터로 옮김 -->
-  <!-- [2026-12-18] 새 공지 한 줄: [12-21] 메뉴 바로 아래·배너 위로 올림, 진한 노랑 띠 (data/news.json 의 최신 '공지', 14일 지나면 자동으로 숨김) -->
+  <div class="s-banner" aria-hidden="true">
+    <span class="s-b-sun"></span><span class="s-b-dot s-b-dot1"></span><span class="s-b-dot s-b-dot2"></span>
+    <p class="s-b-word" lang="en">Together,<span class="s-caret">|</span></p>
+    <p class="s-b-sub">경계를 허물어, 함께</p>
+  </div>
+
+  <!-- [2026-12-18] 새 공지 한 줄: [12-21] 배너(Together)와 대표 제목 사이 (data/news.json 의 최신 '공지', 14일 지나면 자동으로 숨김) -->
   <div id="homeNoticeWrap" class="s-notice" hidden>
     <div class="s-col">
       <a class="notice-bar" id="homeNotice" href="#news">
@@ -430,12 +436,6 @@ header{position:static !important}
         <span class="nb-go">자세히 보기 →</span>
       </a>
     </div>
-  </div>
-
-  <div class="s-banner" aria-hidden="true">
-    <span class="s-b-sun"></span><span class="s-b-dot s-b-dot1"></span><span class="s-b-dot s-b-dot2"></span>
-    <p class="s-b-word" lang="en">Together,<span class="s-caret">|</span></p>
-    <p class="s-b-sub">경계를 허물어, 함께</p>
   </div>
 
   <div class="s-col">
