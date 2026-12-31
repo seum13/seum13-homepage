@@ -458,3 +458,13 @@ body.hc #homeNoticeWrap.s-notice .notice-bar{border:3px solid #000;box-shadow:no
   #homeNoticeWrap.s-notice .notice-bar .nb-title{flex:1 1 100%;order:3}
   #homeNoticeWrap.s-notice .notice-bar .nb-go{order:4;width:auto}
 }
+
+/* ── [2026-12-31] 푸터 사이트 메뉴: 글자 나열 → 제목 + 칸으로 나눈 메뉴 ──
+   제목은 nav 의 aria-label 을 그대로 쓰므로 한국어·EN·中文·日本語 가 자동으로 맞는다.
+   SNS·인증서 줄(div.s-f-links)은 건드리지 않는다. */
+footer.s-footer nav.s-f-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(11rem,calc(50% - .25rem)),1fr));gap:.5rem;margin:.6rem 0}
+footer.s-footer nav.s-f-links::before{content:attr(aria-label);grid-column:1/-1;font-size:.95rem;font-weight:700;color:var(--green);margin-bottom:.15rem}
+footer.s-footer nav.s-f-links a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3rem;padding:.55rem .85rem;background:#fff;border:1px solid rgba(55,53,47,.22);border-radius:6px;font-size:.92rem;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;text-decoration:none}
+footer.s-footer nav.s-f-links a::after{content:"";flex:none;width:.4rem;height:.4rem;border-top:2px solid var(--accent);border-right:2px solid var(--accent);transform:rotate(45deg)}
+footer.s-footer nav.s-f-links a:hover,footer.s-footer nav.s-f-links a:focus-visible{background:var(--teal-l);border-color:var(--accent);color:var(--green)}
+body.hc footer.s-footer nav.s-f-links a{border:2px solid #000}
