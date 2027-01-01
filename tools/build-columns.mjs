@@ -184,6 +184,7 @@ ${css}
 ${COLUMN_CSS}
 </style>
 ${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/assets/seum-stats.js" defer></script>
 </head>
 <body class="s-sub">
 ${SUB_HEADER_STORY}
@@ -270,6 +271,7 @@ ${css}
 ${LIST_CSS}
 </style>
 ${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/assets/seum-stats.js" defer></script>
 </head>
 <body class="s-sub">
 ${SUB_HEADER_STORY}
@@ -357,7 +359,7 @@ const SUB_FOOTER = `<footer class="s-footer">
     <p>전화 상담 <a href="tel:053-795-2013">053-795-2013</a> (청년·보호자·선생님)<br>교육 문의 <a href="tel:070-4151-0179">070-4151-0179</a> (학교·기관·기업)<br>평일 09:00–18:00 · 영업일 기준 2일 안에 답장드려요<br><a href="mailto:seum13@naver.com">seum13@naver.com</a></p>
     <p>교육협동조합 세움 · 대표 박호일 · 사업자등록번호 502-86-31380<br>대구광역시 수성구 유니버시아드로 66-32</p>
     <nav class="s-f-links" aria-label="사이트 메뉴"><a href="/#about">세움 소개</a><a href="/#programs">주요사업</a><a href="/#impact">성과·실적</a><a href="/column/">칼럼</a><a href="/news/">소식</a><a href="/for-employers/">사업장 안내</a><a href="/work-experience/">취업·일경험 안내</a><a href="/about-slow-learner/">경계선지능이란?</a><a href="/daegu/">대구 지역 지원</a><a href="/#contact">문의하기</a></nav>
-    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5년 연속(2021–2025)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
+    <p class="s-f-small">대구 교육협동조합 · 고용노동부 인증 사회적기업(2017) · 사회적가치 우수등급 5회(2021–2025, 매년)<br>함께하는 곳: 고용노동부 · 대구광역시 · 경북대학교 · 삼성SDS 외<br><a href="/privacy/">방문 통계·쿠키 안내</a><br>© 2014–2026 Seum Education Cooperative · 든든한 우리사이 지기</p>
   </div>
 </footer>
 <script src="/assets/seum-sub.js" defer></script>`;
@@ -428,6 +430,8 @@ const FIXED = [
   ['/en/', 'monthly', '0.7'],
   ['/zh/', 'monthly', '0.6'],
   ['/ja/', 'monthly', '0.6'],
+  /* 2027-01-02 방문 통계·쿠키 안내 */
+  ['/privacy/', 'yearly', '0.2'],
 ];
 
 async function writeSitemap(cols) {
@@ -605,6 +609,7 @@ ${css}
 ${NEWS_CSS}
 </style>
 ${SUB_HEAD}<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/assets/seum-stats.js" defer></script>
 </head>
 <body class="s-sub">
 ${SUB_HEADER_NONE}
