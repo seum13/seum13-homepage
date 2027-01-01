@@ -388,6 +388,11 @@ const COLUMN_CSS = `
 .topbar a{color:var(--ink2);font-weight:600;font-size:.95rem}
 @media(max-width:640px){.topbar .wrap{gap:.85rem;padding:.8rem 1.1rem;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.topbar a{white-space:nowrap;font-size:.92rem}.pg{padding:2.2rem 1.15rem 4rem}}
 .note{font-size:.9rem;color:var(--ink3);border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+/* [2027-01-02] 칼럼 안의 표. 좁은 화면에서는 한 줄씩 묶음으로 바뀐다 */
+.pg table.tbl{width:100%;border-collapse:collapse;margin:1.2rem 0 1.6rem;font-size:1rem;line-height:1.6;color:var(--ink2)}
+.pg .tbl th,.pg .tbl td{text-align:left;vertical-align:top;padding:.8rem .7rem;border-bottom:1px solid var(--line);word-break:keep-all}
+.pg .tbl thead th{color:var(--ink);font-weight:700;border-bottom:2px solid var(--ink3);white-space:nowrap}
+@media(max-width:640px){.pg .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pg .tbl,.pg .tbl tbody,.pg .tbl td{display:block;width:100%}.pg .tbl tr{display:flex;flex-direction:column;padding:1rem;border-bottom:1px solid var(--line)}.pg .tbl tr:last-child{border-bottom:0}.pg .tbl td{display:flex;gap:.8rem;padding:.25rem 0;border:0}.pg .tbl td:nth-child(2){order:-1}.pg .tbl td::before{content:attr(data-th);flex:0 0 4.6rem;color:var(--ink3);font-size:.92rem}}
 `;
 
 const LIST_CSS = `
